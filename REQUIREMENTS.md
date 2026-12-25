@@ -98,7 +98,7 @@ Let readers change the amount of detail shown at a readable type size. Use the t
 
 - Use the same reading-scale control across long-form posts. Open an article at full detail and let readers zoom out as they move through the vertically scrolling page.
 - At a coarser scale, replace a full paragraph or passage with a shorter reading written by an AI agent in the same position in the article. Keep the type readable while fitting more of the article on screen. Zooming back in restores the full passage. Display full text for any passage without a summary.
-- Keep the reader anchored to the same passage when changing scale. Use a slim red vertical pill on the right with equally sized, centered labels. From top to bottom, offer TL;DR, key points, section summaries, shorter paragraphs and Full. TL;DR shows the takeaway and links back to the full sections. Support touch, pointer, and keyboard activation alongside ordinary vertical scrolling.
+- Keep the reader anchored to the same passage when changing scale. Center the reading column with equal margins on both sides. Use a slim red vertical pill in the right margin with one white dot at the top and three at the bottom. Keep accessible labels and 44-pixel touch targets. From top to bottom, offer TL;DR, key points, section summaries, shorter paragraphs and Full. TL;DR shows the takeaway and links back to the full sections. Support touch, pointer, and keyboard activation alongside ordinary vertical scrolling.
 
 ## Publishing
 

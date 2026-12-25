@@ -258,10 +258,13 @@ body:has(.back)::after,
   margin: 0;
   touch-action: pan-y;
 }
-.modes:not(.reading-bar):focus-within,
-.reading-bar:has(input:focus-visible) {
+.modes:not(.reading-bar):focus-within {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
+}
+.reading-bar:has(input:focus-visible) {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -3px;
 }
 .modes input:focus-visible {
   outline: none;
@@ -529,53 +532,63 @@ hr {
   justify-self: start;
   color: var(--color-muted);
 }
-/* Keep the rail outside the text measure, including on narrow sheets. */
-.detail:has(.reading-bar:not([hidden])) {
-  --rail-width: max(44px, 2.875rem);
-  --rail-inset: clamp(6px, 2.5vw, 40px);
-  padding-right: max(
-    var(--gutter),
-    calc(
-      var(--rail-width) + var(--rail-inset) + var(--space-sm) - max(0px, (100% - var(--sheet)) / 2)
-    )
-  );
+/* Reserve equal gutters before the slider initializes so the article stays centered. */
+.detail:has(.reading-bar) {
+  --rail-target: 44px;
+  padding-inline: max(var(--gutter), var(--rail-target));
   overflow-anchor: none;
 }
 .reading-bar {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  right: var(--rail-inset);
+  right: clamp(0px, (100% - var(--sheet)) / 4, 32px);
   z-index: 3;
   flex-direction: column;
   gap: 0;
   padding: 0;
-  width: var(--rail-width);
-  height: clamp(166px, 25dvh, 196px);
+  width: var(--rail-target);
+  height: clamp(156px, 22dvh, 176px);
   margin: 0;
-  font-size: 0.75rem;
-  line-height: 1;
+  background: transparent;
+  box-shadow: none;
+}
+/* Only the painted capsule shrinks. The entire gutter accepts taps and drags. */
+.reading-bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--space-xs);
+  background: var(--color-accent);
+  border-radius: inherit;
+  box-shadow: var(--pill-shadow);
 }
 .reading-bar button {
-  display: block;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 44px;
-  line-height: 44px;
+  height: var(--rail-target);
   flex: none;
   padding: 0;
   border-radius: 999px;
 }
+.reading-bar button:focus-visible {
+  outline-color: var(--color-focus);
+}
+.reading-bar button:is(:hover, :focus-visible) svg {
+  transform: scale(1.1);
+}
 .reading-bar input {
   writing-mode: vertical-lr;
   direction: ltr;
-  width: 44px;
+  width: 100%;
   height: auto;
   min-height: 0;
   touch-action: none;
-  --thumb: 14px;
+  --thumb: 12px;
   --track: linear-gradient(to bottom, var(--rail-fill) var(--travel), var(--rail-empty) 0)
-    center / 4px 100% no-repeat;
+    center / 3px 100% no-repeat;
 }
 .reading-bar input::-webkit-slider-runnable-track {
   width: var(--thumb);

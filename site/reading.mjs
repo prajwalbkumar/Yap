@@ -82,10 +82,19 @@ export async function passages(note, queue) {
   const takeaway = data?.brief || note.brief
   const brief = takeaway ? `<div id="brief" hidden><p>${escape(takeaway)}</p>${outline}</div>` : ""
   const max = data ? 4 : brief ? 2 : 1
+  const shortLabel = brief ? "TL;DR" : "Summary"
   return `<div class="modes reading-bar" role="group" aria-label="Reading detail" hidden>
-    <button type="button">${brief ? "TL;DR" : "Short"}</button>
+    <button type="button" title="${shortLabel}">
+      <span class="sr-only">${shortLabel}</span>
+      <svg aria-hidden="true" width="20" height="6" fill="currentColor"><circle cx="10" cy="3" r="2.5"/></svg>
+    </button>
     <input id="reading" type="range" min="0" max="${max}" value="${max}" step="0.01" autocomplete="off" aria-orientation="vertical" aria-label="Post detail" aria-controls="${brief ? "brief " : ""}passages" aria-valuetext="Full post">
-    <button type="button">Full</button>
+    <button type="button" title="Full post">
+      <span class="sr-only">Full post</span>
+      <svg aria-hidden="true" width="20" height="6" fill="currentColor">
+        <circle cx="3" cy="3" r="2.5"/><circle cx="10" cy="3" r="2.5"/><circle cx="17" cy="3" r="2.5"/>
+      </svg>
+    </button>
   </div>
   ${brief}
   <div id="passages">${body}</div>`

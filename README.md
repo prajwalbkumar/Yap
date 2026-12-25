@@ -88,7 +88,7 @@ Write the full post in Obsidian. After you save, ask your coding agent to **refr
 
 `npm run summaries` builds the local site and lists new or changed posts in `.cache/summary-queue.json`. The command runs locally and makes no AI calls. Until the agent catches up, a changed post opens with the full text and no slider. The same full text works without JavaScript.
 
-Posts open at **Full**. Move the right-hand slider up to read shorter paragraphs, then one summary per section, then just the key points. **TL;DR** gives one takeaway and an outline. Select a heading to return to that part of the post. Drag down, use the wheel over the slider or press the arrow keys to expand again. The type stays the same size throughout.
+Posts open at **Full**, marked by three dots. Move the right-hand slider up to read shorter paragraphs, then one summary per section, then just the key points. Tap the single dot at the top for **TL;DR**, a takeaway and an outline. Select a heading to return to that part of the post. Drag down, use the wheel over the slider or press the arrow keys to expand again. The type stays the same size throughout.
 
 ### Add a timeline event
 

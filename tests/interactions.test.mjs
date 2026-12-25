@@ -280,12 +280,16 @@ test("semantic zoom keeps a passage in place and restores a deep reading positio
   const track = await bounds(p, "#reading")
   const bottom = await bounds(p, ".reading-bar button:last-child")
   assert.ok(top.bottom <= track.top + 1 && track.bottom <= bottom.top + 1)
-  assert.equal(
+  assert.deepEqual(
     await p.$$eval(".reading-bar button", (buttons) =>
-      buttons.map((el) => el.textContent).join(" "),
+      buttons.map((el) => [el.textContent.trim(), el.querySelectorAll("circle").length]),
     ),
-    "TL;DR Full",
+    [
+      ["TL;DR", 1],
+      ["Full post", 3],
+    ],
   )
+  for (const button of [top, bottom]) assert.ok(button.width >= 44 && button.height >= 44)
   await shot(p, "post")
   await p.$eval(section, (el) => el.scrollIntoView())
   const before = await position()
@@ -346,7 +350,9 @@ test("short posts zoom by touch with a fixed type size and retain full text with
   const track = await bounds(p, "#reading")
   const size = (selector) => p.$eval(selector, (el) => getComputedStyle(el).fontSize)
   const full = await size(".full p")
-  assert.ok(track.left > (await bounds(p, ".full")).right)
+  const column = await bounds(p, ".full")
+  assert.ok(track.left > column.right)
+  assert.ok(Math.abs(column.left - (320 - column.right)) < 1)
   await p.touchscreen.tap(track.left + track.width / 2, track.top + track.height / 2)
   assert.ok(await visible(p, ".summary"))
   assert.equal(await size(".summary"), full)
