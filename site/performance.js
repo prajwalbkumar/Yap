@@ -14,15 +14,13 @@ function place(node, original) {
   Object.assign(node.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px" })
 }
 
-// The full sentence sets the baseline and the final spacing. Move both
-// ends apart by half the suffix's measure, leaving the glyphs unscaled.
+// The words in the original promise keep one baseline. Only the two
+// asides take up more space as they open, so the line stays centered.
 function greeting(stage) {
   const sheet = document.createElement("div")
   sheet.className = "home"
-  sheet.innerHTML = `<div class="salute"><span>Hey! I’m gonna be </span><span class="root">yap</span><span class="ending">ping</span><span>.</span></div>`
-  stage.append(sheet)
-  const line = sheet.firstChild
-  const [start, yap, ping, period] = line.children
+  sheet.innerHTML = `<div class="salute"><span>I’ll </span><span class="addition">try to </span><span>keep it </span><span class="addition">relatively </span><span>short.</span></div>`
+  const line = sheet.firstElementChild
   for (const part of line.children) {
     const letters = [...part.textContent].map((char) => {
       const letter = document.createElement("i")
@@ -31,33 +29,55 @@ function greeting(stage) {
     })
     part.replaceChildren(...letters)
   }
-  const thread = document.querySelector(".cue .thread")?.cloneNode(true)
-  if (thread) yap.append(thread)
-  const width = ping.getBoundingClientRect().width
-  const scale = Math.min(1, (innerWidth - 32) / line.scrollWidth)
-  if (scale < 1) line.style.transform = `scale(${scale})`
-  const r = yap.getBoundingClientRect()
-  const letters = [...line.querySelectorAll("i")]
+  stage.append(sheet)
+
+  // Fit the longest reading once, before any of the shorter ones appear.
+  const width = line.getBoundingClientRect().width
+  const available = sheet.clientWidth - 36
+  if (width > available) {
+    line.style.fontSize = (parseFloat(getComputedStyle(line).fontSize) * available) / width + "px"
+  }
+  const [tryTo, relatively] = [...line.querySelectorAll(".addition")].map((part) => ({
+    part,
+    width: part.getBoundingClientRect().width,
+  }))
+  const stop = line.lastElementChild.lastElementChild.getBoundingClientRect()
+  const target = { x: stop.left + stop.width / 2, y: stop.top + stop.height / 2 }
+  const letters = [...line.querySelectorAll("i")].map((letter) => {
+    const r = letter.getBoundingClientRect()
+    const dx = r.left + r.width / 2 - target.x
+    const dy = r.top + r.height / 2 - target.y
+    return { letter, dx, delay: Math.hypot(dx, dy) * 0.38 }
+  })
+
+  function bloom(part, progress) {
+    const chars = part.children
+    for (let i = 0; i < chars.length; i++) {
+      chars[i].style.opacity = ease((progress - (0.65 * i) / chars.length) / 0.35)
+    }
+  }
+  function insert({ part, width }, progress) {
+    // Give the next letter breathing room before fading it in.
+    part.style.width = progress >= 1 ? "" : width * ease(progress / 0.9) + "px"
+    bloom(part, (progress - 0.3) / 0.7)
+  }
+
+  const impact = 2800
   return {
-    target: { x: r.left + r.width / 2, y: r.top + r.height / 2 },
+    impact,
+    target,
     draw(time) {
-      const opening = ease((time - 570) / 680)
-      const dx = ((1 - opening) * width) / 2
-      for (const part of [start, yap, ping]) at(part, dx, 0)
-      at(period, -dx, 0)
-      line.style.opacity = ease(time / 220)
-      yap.classList.toggle("open", opening > 0)
-      ping.style.clipPath = `inset(-10% ${100 * (1 - opening)}% -10% 0)`
-      for (const [i, letter] of [...ping.children].entries()) {
-        letter.style.opacity = ease((opening - i * 0.18) * 2.4)
+      if (time < impact) {
+        line.style.opacity = ease(time / 200)
+        insert(tryTo, (time - 620) / 520)
+        insert(relatively, (time - 1520) / 650)
+        return
       }
-      const hit = time - 2070
-      if (hit < 0) return
-      if (thread) thread.style.opacity = 1 - ease(hit / 125)
-      letters.forEach((letter, i) => {
-        const distance = i - start.children.length - 1
-        const t = Math.max(0, hit - Math.abs(distance) * 9) / 1000
-        const x = (distance * 16 + Math.sin(i * 7) * 90) * t
+      // Release the clipping edges before the letters leave the sentence.
+      line.classList.add("scattered")
+      letters.forEach(({ letter, dx, delay }, i) => {
+        const t = Math.max(0, time - impact - delay) / 1000
+        const x = (dx * 0.85 + Math.sin(i * 7) * 145) * t
         const y = (1100 * t - 200 - 180 * Math.cos(i * 4)) * t
         letter.style.transform = `translate(${x}px,${y}px) rotate(${Math.sin(i * 5) * t * 5}rad)`
         letter.style.opacity = 1 - ease((t - 0.16) / 0.45)
@@ -107,14 +127,18 @@ function flight(stage, target, entry) {
   const { face, band, pouch, aim, dots, restPoint, scale, setPull, fall } = rig(sling)
   const unit = scale()
   const r = face.getBoundingClientRect()
-  const dx = target.x - r.left - r.width / 2
+  // On phones the full stop can be closer to the edge than half a sticker.
+  const hitX = entry ? Math.min(target.x, innerWidth - r.width * 0.58) : target.x
+  const dx = hitX - r.left - r.width / 2
   const dy = target.y - r.top - r.height / 2
   const reach = Math.min(unit * 22, (innerWidth - r.right + r.width * 0.15) * 0.75)
   const pullX = -Math.sign(dx) * Math.min(reach, Math.abs(dx) * 0.09)
   const pullY = 30 * unit
+  // Keep the face below the words until impact, even on short phone screens.
+  const arcHeight = entry ? Math.min(fall(0.46), Math.abs(dy) * 0.45) : fall(0.46)
   const arc = (t) => ({
     x: pullX + (dx - pullX) * t,
-    y: pullY + (dy - pullY) * t - fall(0.46) * t * (1 - t),
+    y: pullY + (dy - pullY) * t - arcHeight * t * (1 - t),
   })
   return (ms) => {
     const tension = ease((ms + 1040) / 500)
@@ -144,7 +168,7 @@ function flight(stage, target, entry) {
       // Rebound from the word and settle back into the pouch.
       const back = clamp(ms / 720)
       const lift = 4 * back * (1 - back)
-      const x = dx * (1 - back) ** 2 + (dx * 0.32 + 45) * lift
+      const x = dx * (1 - back) ** 2 + (dx * 0.32 + (dx > 0 ? 0 : 45)) * lift
       const y = dy * (1 - back) - lift * Math.min(130, innerHeight * 0.16)
       face.style.transform = `translate(${x}px,${y}px) rotate(${-320 - 400 * back}deg)`
       if (back > 0.98) setPull(restPoint, unit)
@@ -214,7 +238,7 @@ export function performances(slider, busy) {
           y: Math.min(innerHeight * 0.45, launch.getBoundingClientRect().top - 40),
         }
     const fly = flight(stage, target, entry)
-    const impact = entry ? 2070 : 2400
+    const impact = intro?.impact ?? 2400
     const peak = impact + 650
     let frame,
       start,
@@ -265,7 +289,7 @@ export function performances(slider, busy) {
         time = rewind.from * (1 - ease(progress))
       } else {
         time = entry ? elapsed : peak - Math.abs(elapsed - peak)
-        if (elapsed >= (entry ? 2980 : 2 * peak)) return finish()
+        if (elapsed >= (entry ? impact + 910 : 2 * peak)) return finish()
       }
       if (intro) {
         intro.draw(time)

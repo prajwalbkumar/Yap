@@ -47,7 +47,7 @@ I was going to finish this over the [weekend](#weekend).{30| Last weekend.}
 
 Give `{projects}`, `{writing}`, `{work}` and `{cv}` their own paragraphs. Work, projects and writing use `say` for a first-person line under the title. It can include `{title}`, `{date}` or `{link}`. Keep concise descriptions for the CV and JavaScript-free page. Put `{dates}` once under `## Timeline` for the ruler and its entries. Use `{email}` for the contact link.
 
-Drag from Less toward More and release to settle on a phrase. Each word you open moves the thumb forward. Go left to retrace those openings or right to continue. Arrow keys travel one stop. Less or Home clears the openings and returns to the first paragraph. More or End reveals everything, including every nested aside and timeline event. Returning from a note keeps your place in this tab. Reloading starts fresh.
+Drag the slider inside the red pill and release to settle on a phrase. Each word you open moves the thumb forward. Go left to retrace those openings or right to continue. Arrow keys travel one stop. Tap **−** (Less) or press Home to return to the first paragraph. Tap **+** (More) or press End to reveal everything, including every nested aside and timeline event. Returning from a note keeps your place in this tab. Reloading starts fresh.
 
 Click **while** to try an inline story, then **lift** for the tangent inside it. Click again during a reveal to reverse it. Reduced motion shows the final text immediately. Top-level words and their underlines turn from grey to red while open. Each nested level reverses those colours, so **lift** starts red and turns grey when opened. The text it reveals returns to red. Each further expansion alternates the prose colour as well. The face rests between the forks at bottom right on desktop and above the slider on phones. Drag the face away from your target and release. A tap or Enter aims automatically. Escape clears the pile in place.
 
@@ -55,7 +55,7 @@ The [style tokens](site/tokens.css) use [Utrecht](https://utrecht.jp/) red for t
 
 ### Entry and idle motion
 
-The greeting plays on the first direct visit in a new tab. Tap or press a key to skip it. Reload and Back skip the greeting. To preview it again, open the local URL in a fresh tab.
+On the first direct visit in a new tab, “I’ll keep it short.” grows into “I’ll try to keep it relatively short.” The sticker hits the period after “short” and scatters the letters. Tap or press a key to skip it. Reload, Back and reduced motion skip the greeting. To preview it again, open the local URL in a fresh tab.
 
 After 60 seconds without input, the sticker takes one trip out and back on the homepage. At Less, when there’s room, the paragraph first stretches with a copy of the slider. Move the pointer to rewind or use the controls directly. The demo leaves the live reading position, open sections and timeline alone. Both sequences respect reduced motion. Their timing and the greeting live in [performance.js](site/performance.js).
 
@@ -88,7 +88,7 @@ Write the full post in Obsidian. After you save, ask your coding agent to **refr
 
 `npm run summaries` builds the local site and lists new or changed posts in `.cache/summary-queue.json`. The command runs locally and makes no AI calls. Until the agent catches up, a changed post opens with the full text and no slider. The same full text works without JavaScript.
 
-Posts open at **Full**, marked by three dots. Move the right-hand slider up to read shorter paragraphs, then one summary per section, then just the key points. Tap the single dot at the top for **TL;DR**, a takeaway and an outline. Select a heading to return to that part of the post. Drag down, use the wheel over the slider or press the arrow keys to expand again. The type stays the same size throughout.
+Posts open at **Full**. Move the right-hand slider up to read shorter paragraphs, then one summary per section, then just the key points. Tap **−** at the top for **TL;DR**, a takeaway and an outline. Select a heading to return to that part of the post. Drag down, use the wheel over the slider or press the arrow keys to expand again. Tap **+** to restore the full post. The type stays the same size throughout.
 
 ### Add a timeline event
 

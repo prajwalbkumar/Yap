@@ -38,6 +38,9 @@
   --thumb-shadow: rgb(0 0 0 / 24%);
   --rail-fill: rgb(255 255 255 / 72%);
   --rail-empty: rgb(255 255 255 / 32%);
+  --rail-muted: #dedede;
+  --rail-target: 44px;
+  --rail-label: #282828;
   --pill-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
   --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
 }

@@ -41,6 +41,24 @@ const key = (p, k) => p.keyboard.press(k)
 const cue = (id) => 'button[aria-controls="' + id + '"]'
 const visible = (p, id) => p.$eval(id, (el) => !!el.getClientRects().length)
 const bounds = (p, sel) => p.$eval(sel, (el) => el.getBoundingClientRect().toJSON())
+async function checkSlider(p, labels) {
+  const buttons = await p.$$eval(".modes button", (nodes) =>
+    nodes.map((node) => ({
+      label: node.textContent.trim(),
+      icon: node.querySelector("svg path").getAttribute("d"),
+      target: node.offsetWidth >= 44 && node.offsetHeight >= 44,
+    })),
+  )
+  assert.deepEqual(
+    buttons.map((button) => button.label),
+    labels,
+  )
+  assert.deepEqual(
+    buttons.map((button) => button.icon),
+    ["M3 8h10", "M3 8h10M8 3v10"],
+  )
+  assert.ok(buttons.every((button) => button.target))
+}
 const centered = async (p) => {
   const { top, bottom } = await bounds(p, ".column")
   // Short screens reserve the stacked mobile controls before centering.
@@ -280,21 +298,13 @@ test("semantic zoom keeps a passage in place and restores a deep reading positio
   const track = await bounds(p, "#reading")
   const bottom = await bounds(p, ".reading-bar button:last-child")
   assert.ok(top.bottom <= track.top + 1 && track.bottom <= bottom.top + 1)
-  assert.deepEqual(
-    await p.$$eval(".reading-bar button", (buttons) =>
-      buttons.map((el) => [el.textContent.trim(), el.querySelectorAll("circle").length]),
-    ),
-    [
-      ["TL;DR", 1],
-      ["Full post", 3],
-    ],
-  )
-  for (const button of [top, bottom]) assert.ok(button.width >= 44 && button.height >= 44)
+  await checkSlider(p, ["TL;DR", "Full post"])
   await shot(p, "post")
   await p.$eval(section, (el) => el.scrollIntoView())
   const before = await position()
   await p.click("#reading")
   assert.equal(await amount(), "Summary")
+  assert.equal(await p.$eval(".reading-bar", (bar) => bar.dataset.level), "Summary")
   assert.ok(await visible(p, ".summary"))
   await shot(p, "summary")
   assert.ok(Math.abs((await position()) - before) < 2)
@@ -479,6 +489,7 @@ test("drag and keyboard launch, reduced-motion settling and restoring at scroll"
 
 test("native range takes touch, Markdown stays readable with JavaScript off", async () => {
   const p = await open(375, "", true)
+  await checkSlider(p, ["Less", "More"])
   const b = await bounds(p, "#mode")
   await p.touchscreen.touchStart(b.x + b.width / 2, b.y + 22)
   await p.touchscreen.touchMove(b.x + 8, b.y + 22)
@@ -486,6 +497,7 @@ test("native range takes touch, Markdown stays readable with JavaScript off", as
   assert.equal(await p.$eval("#mode", (el) => el.value), "0")
   await p.touchscreen.tap(b.x + b.width - 3, b.y + 22)
   assert.equal(await p.$eval("#mode", (el) => el.getAttribute("aria-valuetext")), "More")
+  assert.equal(await p.$eval(".modes", (bar) => bar.dataset.level), "More")
   await p.setJavaScriptEnabled(false)
   await p.reload()
   assert.ok(await visible(p, "#overview-projects a"))

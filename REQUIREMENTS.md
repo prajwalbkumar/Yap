@@ -36,12 +36,12 @@ Make the introduction the first thing readers see. Use the opening prose to give
 
 ## Entry and idle motion
 
-- On a first direct visit, let “yap” stretch into “yapping” before the face scatters the greeting and returns to the fork. Let the reader skip the entrance and keep reloads and returns immediate.
+- On a first direct visit, begin with “I’ll keep it short.” in red. Make room for “try to” and then “relatively” in grey. Launch the face into the final period, scatter the letters and return the face to the fork. Let the reader skip the entrance and keep reloads and returns immediate.
 - After a minute of inactivity, play a reversible demonstration against the visible words. Ease back to the exact reading state on pointer movement. Let touch, scrolling or keyboard input take control. Skip automatic animation with reduced motion or in a hidden tab.
 
 ## Homepage dock
 
-Keep one [Minimum Studio](https://www.minimum.studio/)-inspired pill slider near the bottom center. Keep the slingshot at bottom right on desktop. At 640px and below, center it above the wider slider. Keep both reachable on phones, in landscape and with enlarged type.
+Keep one [Minimum Studio](https://www.minimum.studio/)-inspired red pill near the bottom center. Inside it, use a white minus on the left, a thin horizontal slider and a white plus on the right. Keep the slingshot at bottom right on desktop. At 640px and below, center it above the wider slider. Keep both reachable on phones, in landscape and with enlarged type.
 
 - **Less** is the initial, leftmost stop. It resets the page to the short introduction.
 - Clicking an expandable word adds a stop where it opened. Moving left retraces the reveals. Moving right continues the story.
@@ -98,7 +98,7 @@ Let readers change the amount of detail shown at a readable type size. Use the t
 
 - Use the same reading-scale control across long-form posts. Open an article at full detail and let readers zoom out as they move through the vertically scrolling page.
 - At a coarser scale, replace a full paragraph or passage with a shorter reading written by an AI agent in the same position in the article. Keep the type readable while fitting more of the article on screen. Zooming back in restores the full passage. Display full text for any passage without a summary.
-- Keep the reader anchored to the same passage when changing scale. Center the reading column with equal margins on both sides. Use a slim red vertical pill in the right margin with one white dot at the top and three at the bottom. Keep accessible labels and 44-pixel touch targets. From top to bottom, offer TL;DR, key points, section summaries, shorter paragraphs and Full. TL;DR shows the takeaway and links back to the full sections. Support touch, pointer, and keyboard activation alongside ordinary vertical scrolling.
+- Keep the reader anchored to the same passage when changing scale. Center the reading column with equal margins on both sides. Place a thin vertical slider directly in the right margin with a red minus above, a red plus below and a red thumb. Both sliders briefly show the current level during use and keep accessible labels and 44-pixel touch targets. From top to bottom, offer TL;DR, key points, section summaries, shorter paragraphs and Full. TL;DR shows the takeaway and links back to the full sections. Support touch, pointer, and keyboard activation alongside ordinary vertical scrolling.
 
 ## Publishing
 

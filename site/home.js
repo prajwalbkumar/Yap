@@ -2,6 +2,7 @@ import { performances } from "./performance.js"
 import { stretchText } from "./stretch.js"
 import { timeline } from "./timeline.js"
 import { slingshot } from "./slingshot.js"
+import { sliderFeedback } from "./slider.js"
 
 const get = (id) => document.getElementById(id)
 const slider = get("mode")
@@ -172,6 +173,7 @@ slider.onkeydown = (event) => {
 slider.previousElementSibling.onclick = () => settle(0)
 slider.nextElementSibling.onclick = () => settle(last())
 select(state.step, true)
+sliderFeedback(slider)
 
 scrollTo(0, state.y)
 if (state.y) {

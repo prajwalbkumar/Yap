@@ -6,6 +6,15 @@ export function escape(value) {
     .replaceAll('"', "&quot;")
 }
 
+export function sliderButton(label, sign) {
+  return `<button type="button" title="${escape(label)}">
+    <span class="sr-only">${escape(label)}</span>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <path d="M3 8h10${sign === "+" ? "M8 3v10" : ""}"/>
+    </svg>
+  </button>`
+}
+
 const sticker = `<img width="48" height="48" src="/assets/slingshot-sticker.png" alt="" draggable="false">`
 const sling = `<span class="sling" aria-hidden="true">
   <svg width="100" height="156" viewBox="0 -66 100 156" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -37,9 +46,9 @@ const dock = `<div class="bottom">
   <div id="dock" role="group" aria-label="Homepage controls">
     <button id="launch" aria-label="Launch sticker" aria-describedby="buzz-cut" aria-description="Drag to aim or press Enter to launch">${sling}${hint}</button>
     <div class="modes">
-      <button type="button">Less</button>
+      ${sliderButton("Less", "-")}
       <input id="mode" aria-label="Amount of detail" aria-valuetext="Less" type="range" min="0" max="100" step="0.01" value="0" autocomplete="off">
-      <button type="button">More</button>
+      ${sliderButton("More", "+")}
     </div>
   </div>
 </div>`

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto"
 import { readFile } from "node:fs/promises"
 import { toHtml } from "hast-util-to-html"
 import { toString } from "hast-util-to-string"
-import { escape } from "./templates.mjs"
+import { escape, sliderButton } from "./templates.mjs"
 
 // Use the exact section IDs that Quartz emits. The prose revision ignores
 // unrelated note properties, filenames and timestamps.
@@ -84,17 +84,9 @@ export async function passages(note, queue) {
   const max = data ? 4 : brief ? 2 : 1
   const shortLabel = brief ? "TL;DR" : "Summary"
   return `<div class="modes reading-bar" role="group" aria-label="Reading detail" hidden>
-    <button type="button" title="${shortLabel}">
-      <span class="sr-only">${shortLabel}</span>
-      <svg aria-hidden="true" width="20" height="6" fill="currentColor"><circle cx="10" cy="3" r="2.5"/></svg>
-    </button>
+    ${sliderButton(shortLabel, "-")}
     <input id="reading" type="range" min="0" max="${max}" value="${max}" step="0.01" autocomplete="off" aria-orientation="vertical" aria-label="Post detail" aria-controls="${brief ? "brief " : ""}passages" aria-valuetext="Full post">
-    <button type="button" title="Full post">
-      <span class="sr-only">Full post</span>
-      <svg aria-hidden="true" width="20" height="6" fill="currentColor">
-        <circle cx="3" cy="3" r="2.5"/><circle cx="10" cy="3" r="2.5"/><circle cx="17" cy="3" r="2.5"/>
-      </svg>
-    </button>
+    ${sliderButton("Full post", "+")}
   </div>
   ${brief}
   <div id="passages">${body}</div>`

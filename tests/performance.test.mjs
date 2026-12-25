@@ -48,13 +48,37 @@ const snapshot = (page) =>
     date: document.querySelector(".ruler").getAttribute("aria-valuetext"),
   }))
 
-test("first visit stretches yap, scatters the greeting and goes straight to Less on reload", async (t) => {
+test("the promise grows in place, scatters at the period and skips on reload", async (t) => {
   const p = await open(t, { width: 375 })
-  assert.equal(await p.$eval(".salute", (el) => el.textContent), "Hey! I’m gonna be yapping.")
-  await p.waitForSelector(".salute .root.open")
-  await p.waitForFunction(() =>
-    document.querySelector(".salute i")?.style.transform.includes("rotate"),
-  )
+  const stages = await p.evaluate(async () => {
+    const line = document.querySelector(".salute")
+    const readings = new Set()
+    const baselines = new Set()
+    while (line.isConnected) {
+      await new Promise(requestAnimationFrame)
+      if (!line.isConnected || line.classList.contains("scattered")) break
+      const parts = [...line.children]
+      const opacity = parts.map((part) => Number(getComputedStyle(part.lastElementChild).opacity))
+      if (opacity.some((value) => value > 0 && value < 1)) continue
+      readings.add(
+        parts
+          .filter((_, i) => opacity[i])
+          .map((part) => part.textContent.trim())
+          .join(" "),
+      )
+      for (const letter of line.querySelectorAll("i")) {
+        baselines.add(Math.round(letter.getBoundingClientRect().top))
+      }
+    }
+    return { readings: [...readings], baselines: [...baselines] }
+  })
+  assert.deepEqual(stages.readings, [
+    "I’ll keep it short.",
+    "I’ll try to keep it short.",
+    "I’ll try to keep it relatively short.",
+  ])
+  assert.equal(stages.baselines.length, 1)
+  assert.ok(await p.$eval(".salute i", (el) => el.style.transform.includes("rotate")))
   await done(p)
   assert.equal((await snapshot(p)).amount, "0")
   await p.reload()

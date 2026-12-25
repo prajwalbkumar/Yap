@@ -199,8 +199,6 @@ body:has(.back)::after,
   }
   #dock .modes {
     width: 100%;
-    gap: var(--space-xs);
-    padding-inline: var(--space-sm);
   }
   #launch {
     right: calc(50% - var(--launcher-width) / 2);
@@ -217,9 +215,9 @@ body:has(.back)::after,
 }
 
 .modes {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
   background: var(--color-accent);
   color: var(--color-accent-ink);
   font: var(--weight-action) var(--text-xs)/20px var(--font-body);
@@ -227,8 +225,7 @@ body:has(.back)::after,
   user-select: none;
   border-radius: 999px;
   box-shadow: var(--pill-shadow);
-  padding-inline: clamp(var(--space-md), 4vw, var(--space-lg));
-  height: 44px;
+  height: var(--rail-target);
   min-width: 0;
 }
 .modes button:enabled:is(:hover, :active, :focus-visible) {
@@ -239,26 +236,71 @@ body:has(.back)::after,
   outline-offset: -3px;
 }
 .modes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: var(--rail-target);
+  height: var(--rail-target);
+  border-radius: 50%;
   cursor: pointer;
-  padding-block: var(--space-sm);
 }
-.modes button:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.modes button:is(:hover, :focus-visible) svg {
+  transform: scale(1.1);
+}
+#dock .modes svg {
+  width: 20px;
+  height: 20px;
+}
+.modes[data-level]::after {
+  content: attr(data-level) / "";
+  position: absolute;
+  pointer-events: none;
+  white-space: nowrap;
+  color: var(--color-paper);
+  background: var(--rail-label);
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  opacity: 0;
+  transition: opacity 130ms;
+}
+.modes.show-level::after {
+  opacity: 1;
+}
+.reading-bar::after {
+  right: calc(100% + var(--space-2xs));
+  top: 50%;
+  translate: 0 -50%;
+}
+#dock .modes::after {
+  bottom: calc(100% + var(--space-xs));
+  left: 50%;
+  translate: -50% 0;
+}
+@media (max-width: 40rem) {
+  /* Leave the resting sticker above the center of the track clear. */
+  #dock .modes::after {
+    left: auto;
+    right: 0;
+    translate: none;
+  }
 }
 .modes input {
   --thumb: 16px;
-  --track: linear-gradient(to right, var(--rail-fill) var(--travel, 0%), var(--rail-empty) 0);
+  --track: linear-gradient(to right, var(--rail-fill) var(--travel, 0%), var(--rail-empty) 0)
+    center / 100% 2px no-repeat;
   appearance: none;
   background: transparent;
   flex: 1 1 auto;
   min-width: 0;
-  width: 144px;
-  height: 44px;
+  width: 168px;
+  height: var(--rail-target);
   margin: 0;
   touch-action: pan-y;
 }
-.modes:not(.reading-bar):focus-within {
+.modes:not(.reading-bar):has(input:focus-visible) {
   outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
@@ -270,18 +312,18 @@ body:has(.back)::after,
   outline: none;
 }
 .modes input::-webkit-slider-runnable-track {
-  height: 8px;
+  height: var(--thumb);
   background: var(--track);
   border-radius: 8px;
 }
 .modes input::-moz-range-track {
-  height: 8px;
+  height: var(--thumb);
   background: var(--track);
   border-radius: 8px;
 }
 .modes input::-webkit-slider-thumb {
   appearance: none;
-  margin-top: calc(-1 * var(--space-2xs));
+  margin: 0;
   width: var(--thumb);
   height: var(--thumb);
   border-radius: 50%;
@@ -534,7 +576,6 @@ hr {
 }
 /* Reserve equal gutters before the slider initializes so the article stays centered. */
 .detail:has(.reading-bar) {
-  --rail-target: 44px;
   padding-inline: max(var(--gutter), var(--rail-target));
   overflow-anchor: none;
 }
@@ -545,39 +586,11 @@ hr {
   right: clamp(0px, (100% - var(--sheet)) / 4, 32px);
   z-index: 3;
   flex-direction: column;
-  gap: 0;
-  padding: 0;
   width: var(--rail-target);
   height: clamp(156px, 22dvh, 176px);
-  margin: 0;
+  color: var(--color-accent);
   background: transparent;
   box-shadow: none;
-}
-/* Only the painted capsule shrinks. The entire gutter accepts taps and drags. */
-.reading-bar::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: var(--space-xs);
-  background: var(--color-accent);
-  border-radius: inherit;
-  box-shadow: var(--pill-shadow);
-}
-.reading-bar button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: var(--rail-target);
-  flex: none;
-  padding: 0;
-  border-radius: 999px;
-}
-.reading-bar button:focus-visible {
-  outline-color: var(--color-focus);
-}
-.reading-bar button:is(:hover, :focus-visible) svg {
-  transform: scale(1.1);
 }
 .reading-bar input {
   writing-mode: vertical-lr;
@@ -587,8 +600,8 @@ hr {
   min-height: 0;
   touch-action: none;
   --thumb: 12px;
-  --track: linear-gradient(to bottom, var(--rail-fill) var(--travel), var(--rail-empty) 0)
-    center / 3px 100% no-repeat;
+  --track: linear-gradient(to bottom, var(--color-accent) var(--travel), var(--rail-muted) 0)
+    center / 2px 100% no-repeat;
 }
 .reading-bar input::-webkit-slider-runnable-track {
   width: var(--thumb);
@@ -599,7 +612,12 @@ hr {
   height: 100%;
 }
 .reading-bar input::-webkit-slider-thumb {
-  margin: 0;
+  background: var(--color-accent);
+  box-shadow: none;
+}
+.reading-bar input::-moz-range-thumb {
+  background: var(--color-accent);
+  box-shadow: none;
 }
 #brief ul {
   list-style: none;
@@ -908,33 +926,32 @@ article .sr-only {
   z-index: 2;
 }
 .salute {
+  align-self: center;
+  text-align: center;
+  font-size: clamp(1.25rem, 7vw, 2.875rem);
+  font-weight: 450;
+  line-height: 1.35;
+  letter-spacing: -0.045em;
+  opacity: 0;
   display: flex;
   justify-content: center;
   align-items: baseline;
-  white-space: pre;
-  font-size: clamp(1.25rem, 7vw, 3rem);
-  font-weight: 450;
-  line-height: 1.25;
-  letter-spacing: -0.045em;
+  width: max-content;
+  margin-inline: auto;
 }
-.salute > span,
+.salute span {
+  flex: none;
+  white-space: pre;
+}
 .salute i {
   display: inline-block;
   font-style: normal;
 }
-.salute .root {
-  position: relative;
-  font-weight: var(--weight-action);
-}
-.salute .ending,
-.salute .root:not(.open) {
+.salute .addition {
   color: var(--color-muted);
 }
-.salute .thread {
-  bottom: -0.08em;
-}
-.salute .root.open {
-  color: var(--color-accent);
+.salute:not(.scattered) .addition {
+  overflow: clip;
 }
 .performance .home {
   width: min(100%, var(--sheet));

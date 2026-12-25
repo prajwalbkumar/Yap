@@ -1,3 +1,5 @@
+import { sliderFeedback } from "./slider.js"
+
 const control = document.getElementById("reading")
 if (control) setupZoom(control)
 
@@ -158,5 +160,6 @@ function setupZoom(slider) {
     }
   })
   setLevel(max)
+  sliderFeedback(slider)
   bar.hidden = false
 }
