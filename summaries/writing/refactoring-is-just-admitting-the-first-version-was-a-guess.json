@@ -1,0 +1,15 @@
+{
+  "revision": "19ab09f4341b36cf1cea4e147cafa9d2b9bb4d4ec0ea1eab7de653b5df1192fc",
+  "brief": "Rewriting code is how I check my first guess.",
+  "sections": {
+    "intro": {
+      "gist": "Once the code has been in use, I finally know which bits I guessed wrong.",
+      "summary": "The first version worked. Then came new requirements, strange edge cases and a whole system built around it. Now I have enough evidence to make a better guess.",
+      "paragraphs": [
+        "My first version is a guess that works well enough to ship.",
+        "Then the requirements change, edge cases turn up and other code starts depending on it. Now I have something to test my guess against.",
+        "I’m happy to rewrite it. The first version taught me what I needed."
+      ]
+    }
+  }
+}

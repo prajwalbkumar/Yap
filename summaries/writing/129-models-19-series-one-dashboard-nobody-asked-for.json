@@ -1,0 +1,15 @@
+{
+  "revision": "abd160944649d4f87b35022dedf56d1ee7f860e484afe2a18d3a0909ed86311d",
+  "brief": "I made 129 models tell me which links were missing.",
+  "sections": {
+    "intro": {
+      "gist": "I can check 129 models in forty seconds. Getting people to coordinate takes longer.",
+      "summary": "It takes forty seconds to check the links across nineteen series. The bit I still can’t automate is getting everyone to agree on where the files go.",
+      "paragraphs": [
+        "I wanted to see what was wrong across 129 Revit models in nineteen series.",
+        "Two weeks later, pyRevit could flag missing links, match filenames and reload them in forty seconds.",
+        "Getting people to coordinate is the hard part."
+      ]
+    }
+  }
+}

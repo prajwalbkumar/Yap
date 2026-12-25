@@ -1,0 +1,69 @@
+{
+  "revision": "caf5299aa1108abad105edd0ca9aedfe70e19ed3a671cf1f0e83c4b57fbb7ae2",
+  "brief": "I’ll give a prototype an evening. The idea gets a few months.",
+  "sections": {
+    "intro": {
+      "gist": "I use AI to try things out.",
+      "summary": "I like to vibe code, but for one reason only: to test an idea. To see if it holds up in real use cases before I commit to it.",
+      "paragraphs": [
+        "Where I used to find ten alternatives, I now find a hundred.",
+        "Some barely make it through a real project. Turns out nobody wanted the dashboard.",
+        "That’s a lot of noise.",
+        "I’ve spent eight months with Claude Code and I help build software every day now.",
+        "I like to get an idea working quickly so I can try it on a real problem.",
+        "That still leaves me to decide whether it’s worth building."
+      ]
+    },
+    "the-old-playbook": {
+      "gist": "Everyone has the same itch.",
+      "summary": "When anyone can build in an evening, everyone scratches the same itch at the same time.",
+      "paragraphs": [
+        "Where do you look for ideas?",
+        "Fix something that annoys you, pull one good feature out of a big app or rethink an old tool with AI.",
+        "Plenty of companies started there.",
+        "That was when making the thing was hard.",
+        "Now we’re all making it the same evening.",
+        "What’s left?"
+      ]
+    },
+    "the-slow-hunch": {
+      "gist": "A hunch needs time.",
+      "summary": "AI can generate a hundred tools in a week. It can’t sit with a problem for a year.",
+      "paragraphs": [
+        "I keep thinking about Steven Johnson’s 2010 TED talk.",
+        "There’s one idea I took away from it.",
+        "He calls it the slow hunch. Even Darwin’s big idea took years to form.",
+        "Time with the problem is scarce.",
+        "AI can build a hundred tools while you’re still figuring out the question."
+      ]
+    },
+    "let-hunches-collide": {
+      "gist": "Tell someone the half-idea.",
+      "summary": "Hunches don’t grow in isolation. They get better when they run into other people’s half-ideas.",
+      "paragraphs": [
+        "Two half-ideas can make each other better.",
+        "Give people time. Sometimes they’re waiting on the technology. Sometimes it’s confidence. I’m lucky I get that space at work.",
+        "Let someone pick a hole in the idea.",
+        "Open source lets us do that in public."
+      ]
+    },
+    "build-fast-commit-slow": {
+      "gist": "Try the idea on someone else before you commit to it.",
+      "summary": "Before you call it a product, ask three questions. Would you still care about this in three months? Does someone other than you feel this pain? Does it survive being explained out loud to someone who might laugh?",
+      "paragraphs": [
+        "Build the side project.",
+        "Leave it alone for a bit.",
+        "Explain it to somebody, even if you feel ridiculous.",
+        "You can build it without permission.",
+        "It might turn out to be just what you needed.",
+        "Before you go any further, ask yourself a few things.",
+        "Will I still care in three months? Who else needs it? Can I say it out loud?",
+        "Three yeses? Keep going.",
+        "Vibe coding took care of the easy bit.",
+        "I still have to make the call.",
+        "Give the prototype an evening and the decision a few months.",
+        "That judgement is still yours."
+      ]
+    }
+  }
+}

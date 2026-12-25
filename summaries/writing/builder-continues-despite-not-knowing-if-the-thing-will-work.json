@@ -1,0 +1,16 @@
+{
+  "revision": "0daabf5957ca190e13524712f51efd9df550229c8ddff5611bc65bd2637fed04",
+  "brief": "I built my old website like a CAD drawing.",
+  "sections": {
+    "intro": {
+      "gist": "The Irregular was a CAD drawing I could build twice, once quickly and once by hand.",
+      "summary": "On The Irregular, a card was an object and hovering was a snap. I built a quick version to try it out, then made a second one by hand so I’d understand every line.",
+      "paragraphs": [
+        "Some projects I make just to see how to make them.",
+        "On The Irregular each card behaves like an object in a drawing. Hover and it snaps. Commands change the view.",
+        "I wanted a letter to carry a bit of the weight it had when sending one cost something.",
+        "The quick version works. I’m also building it by hand alongside The Odin Project, line by line."
+      ]
+    }
+  }
+}

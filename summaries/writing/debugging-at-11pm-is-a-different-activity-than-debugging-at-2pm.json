@@ -1,0 +1,14 @@
+{
+  "revision": "fcfdbf463a4c9e6baec94cd4838d23a93aff202303f2f8c1a8852200647ee7bf",
+  "brief": "At eleven, the fix is usually to close the laptop.",
+  "sections": {
+    "intro": {
+      "gist": "The bug I argue with at eleven usually makes sense in the morning.",
+      "summary": "By eleven I’ve spent three hours arguing with an error message. When I leave it alone overnight, I often know what to try before I open the laptop.",
+      "paragraphs": [
+        "At two I can follow the call stack. By eleven the same error message and I have been arguing for three hours.",
+        "I close the laptop. Most mornings the answer turns up before I open it again."
+      ]
+    }
+  }
+}

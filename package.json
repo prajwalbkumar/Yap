@@ -1,0 +1,28 @@
+{
+  "name": "yap",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "summaries": "node scripts/build.mjs --summaries",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@jackyzha0/quartz": "https://codeload.github.com/jackyzha0/quartz/tar.gz/d25a6eabf96751ffca56f8a8139272def7a65041",
+    "async-mutex": "0.5.0",
+    "esbuild": "^0.27.0",
+    "hast-util-to-html": "^9.0.5",
+    "hast-util-to-string": "^3.0.1",
+    "matter-js": "0.20.0",
+    "unist-util-visit": "^5.0.0"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "puppeteer-core": "^24.31.0"
+  }
+}

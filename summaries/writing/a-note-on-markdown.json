@@ -1,0 +1,71 @@
+{
+  "revision": "a99e65ceaf8cc997e42568f72640e2aef5b5d74dc73bda439b792aff761b6209",
+  "brief": "Here’s what a single Markdown file could do on The Irregular.",
+  "sections": {
+    "intro": {
+      "gist": "One file per dispatch.",
+      "summary": "The Irregular published each dispatch from one Markdown file.",
+      "paragraphs": [
+        "Each dispatch still lives in a single Markdown file. This one was long enough to try out the contents rail in the reader."
+      ]
+    },
+    "text-formatting": {
+      "gist": "Headings had their own hierarchy.",
+      "summary": "Emphasis, highlights and nested headings all came from Markdown.",
+      "paragraphs": [
+        "The highlight looked like masking tape alongside bold, italic and struck-through text.",
+        "A smaller heading tucked under its parent in the contents."
+      ]
+    },
+    "structure": {
+      "gist": "Lists included tasks.",
+      "summary": "Lists could be nested, numbered or used as checklists.",
+      "paragraphs": [
+        "Lists could go several levels deep.",
+        "Numbered steps worked too.",
+        "I could tick off a task as I went."
+      ]
+    },
+    "quotes-and-callouts": {
+      "gist": "Callouts could fold.",
+      "summary": "A callout could carry a wikilink or fold up inside the post.",
+      "paragraphs": [
+        "A line down the side set off quoted text.",
+        "A wikilink found a dispatch by title. If it didn’t exist, the title stayed plain.",
+        "Footnote markers belonged in the body of a callout because the title could misnumber them.",
+        "I could choose whether the callout opened, closed or stayed visible."
+      ]
+    },
+    "code": {
+      "gist": "Code carried a language tag.",
+      "summary": "A fenced block identified the language of a code example.",
+      "paragraphs": [
+        "I used pp.slug for a stable identifier. Fenced code picked up a language tag."
+      ]
+    },
+    "footnotes-and-tables": {
+      "gist": "Footnotes linked back.",
+      "summary": "Footnotes linked to definitions and tables held the syntax examples.",
+      "paragraphs": [
+        "Footnotes jumped to the definition below.",
+        "A table put each example next to its source and result, including callouts and wikilinks."
+      ]
+    },
+    "images": {
+      "gist": "Images had captions.",
+      "summary": "A caption could travel with an image.",
+      "paragraphs": [
+        "The example here used a placeholder in place of a photograph."
+      ]
+    },
+    "bookmark-cards": {
+      "gist": "Standalone links got previews.",
+      "summary": "A URL on its own line became a bookmark card.",
+      "paragraphs": [
+        "The Irregular cached a preview at build time for a URL in its own paragraph.",
+        "A link in a sentence stayed a link. A rule divided two thoughts.",
+        "The footnote definition sat at the end."
+      ]
+    }
+  }
+}

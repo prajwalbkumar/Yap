@@ -1,0 +1,88 @@
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  --text-lead: clamp(1.125rem, 0.9rem + 1vw, 1.5rem);
+  --text-title: clamp(1.75rem, 1.4rem + 1vw, 2.125rem);
+  --color-paper: #fff;
+  --color-accent: #db0000;
+  --color-ink: var(--color-accent);
+  --color-grey: #808080;
+  --color-muted: #707070;
+  --color-rule: #eee;
+  --color-dot: #dcdce3;
+  --color-accent-ink: var(--color-paper);
+  --color-focus: var(--color-accent);
+  --weight-action: 550;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-body);
+  --font-code: ui-monospace, monospace;
+  --sheet: 720px;
+  --gutter: clamp(20px, 6.67vw, 48px);
+  --bottom: calc(clamp(18px, 4dvh, 32px) + env(safe-area-inset-bottom));
+  --launcher-width: min(clamp(80px, 9vw, 116px), 19dvh);
+  --launch-inset: clamp(20px, 4vw, 64px);
+  --dock-space: calc(var(--bottom) + var(--launcher-width) * 1.56 + var(--space-md));
+
+  --sticker-shadow: rgb(0 0 0 / 18%);
+  --thumb-shadow: rgb(0 0 0 / 24%);
+  --rail-fill: rgb(255 255 255 / 72%);
+  --rail-empty: rgb(255 255 255 / 32%);
+  --pill-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --sling-rise: 56px;
+    --launcher-width: min(clamp(80px, 22vw, 96px), 13dvh);
+    --dock-space: calc(
+      var(--bottom) + var(--sling-rise) + var(--launcher-width) * 1.56 + var(--space-sm)
+    );
+  }
+}
+@media (max-height: 30rem) {
+  :root {
+    --bottom: calc(8px + env(safe-area-inset-bottom));
+    --launcher-width: clamp(48px, 15dvh, 70px);
+  }
+}
+@media (max-width: 40rem) and (max-height: 30rem) {
+  :root {
+    --launcher-width: max(48px, 12dvh);
+    --sling-rise: 48px;
+  }
+}
+html:has(.back) {
+  --dock-space: calc(var(--bottom) + 76px);
+}
+/* On wide screens only the slider overlaps the sheet. */
+@media (min-width: 80rem) {
+  :root {
+    --dock-space: calc(var(--bottom) + 76px);
+  }
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/type/normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/type/italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}

@@ -1,0 +1,14 @@
+{
+  "revision": "0e85681335ece54b8a41bed8477e81f43b61c1e706f3c9b82704fac88b08fd3b",
+  "brief": "I need a question before I open Grasshopper.",
+  "sections": {
+    "intro": {
+      "gist": "Grasshopper can give me endless shapes. It can’t tell me which building belongs here.",
+      "summary": "Twenty minutes with a blank canvas and I can make almost any shape. I still need to know what the building has to do before I can pick one.",
+      "paragraphs": [
+        "A blank Grasshopper canvas feels like freedom for about twenty minutes. Then I’ve got too many possibilities to choose from.",
+        "I need to know what I’m trying to do before I open it. Otherwise I can keep making interesting shapes forever."
+      ]
+    }
+  }
+}

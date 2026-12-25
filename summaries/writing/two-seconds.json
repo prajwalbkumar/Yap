@@ -1,0 +1,14 @@
+{
+  "revision": "1dcd17cbb74f89504d10cc954c86220d3e5745bd731c01fd717cd6b24303dde5",
+  "brief": "My two-second script pays for itself in five months.",
+  "sections": {
+    "intro": {
+      "gist": "Two weeks of coding only pays off if we keep running the same check.",
+      "summary": "Checking a model by hand takes forty minutes. Writing the check took two weeks. Now I’m betting we’ll still need the same report in five months.",
+      "paragraphs": [
+        "It takes forty minutes to check a model against a parameter schedule. My script writes the report in under two seconds.",
+        "I spent two weeks on it. In five months I’ll break even, assuming we still do the check."
+      ]
+    }
+  }
+}

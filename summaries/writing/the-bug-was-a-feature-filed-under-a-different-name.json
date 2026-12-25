@@ -1,0 +1,15 @@
+{
+  "revision": "6507fc820a46ae35d832c171c6db29b0b8d8cdb0407eb560520592e3196ca77a",
+  "brief": "We kept the bug because someone depended on it.",
+  "sections": {
+    "intro": {
+      "gist": "Changing the export order would break the system someone built around it.",
+      "summary": "The export order was odd but predictable. Someone had built a naming system around it. I left the order alone and added a comment explaining why.",
+      "paragraphs": [
+        "The export order surprised everyone, but it never varied. Someone worked out how to name files around it.",
+        "Fixing the order would break those names. I added a comment and kept the bug.",
+        "It happens more often than we admit."
+      ]
+    }
+  }
+}
