@@ -51,6 +51,12 @@ const dock = `<div class="bottom">
       ${sliderButton("More", "+")}
     </div>
   </div>
+  <button id="restore-text" class="dock-action" type="button" aria-keyshortcuts="Escape" hidden>
+    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 4v5h5M3 9a7 7 0 1 1 1 5"/>
+    </svg>
+    Restore text <kbd aria-hidden="true">Esc</kbd>
+  </button>
 </div>`
 
 export function page(title, body, home = false) {

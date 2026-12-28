@@ -439,7 +439,20 @@ test("the face rests centred in the fork and open words change colour with their
   }
 })
 
-test("drag and keyboard launch, reduced-motion settling and restoring at scroll", async () => {
+const readingState = (p) =>
+  p.evaluate(() => ({
+    text: document.querySelector("#intro").innerText,
+    open: [...document.querySelectorAll("#intro [aria-expanded=true]")].map((cue) =>
+      cue.getAttribute("aria-controls"),
+    ),
+    detail: document.querySelector("#mode").value,
+    scroll: [scrollX, scrollY],
+    scale: document.querySelector("#scale [aria-pressed=true]").textContent,
+    date: document.querySelector(".ruler").getAttribute("aria-valuetext"),
+    offset: document.querySelector(".ruler").scrollLeft,
+  }))
+
+test("Restore text and Escape recover the original reading state after impact", async () => {
   for (const mode of ["pointer", "touch", "keyboard", "reduced"]) {
     const p = await open(mode === "touch" ? 375 : 1280, "", mode === "touch")
     if (mode === "reduced") {
@@ -447,7 +460,10 @@ test("drag and keyboard launch, reduced-motion settling and restoring at scroll"
       await p.click(".modes button:last-child")
       await p.evaluate(() => scrollTo(0, 600))
     } else if (mode === "keyboard") await p.click(cue("projects"))
-    const y = await p.evaluate(() => scrollY)
+    await settle(p)
+    const before = await readingState(p)
+    const slider = await bounds(p, "#dock .modes")
+    assert.equal(await visible(p, "#restore-text"), false)
     const b = await bounds(p, "#launch img"),
       x = b.left + b.width / 2,
       top = b.top + b.height / 2
@@ -476,15 +492,48 @@ test("drag and keyboard launch, reduced-motion settling and restoring at scroll"
         ),
       )
     }
-    assert.equal(await p.$("#restore"), null)
-    await key(p, "Escape")
-    assert.equal(await p.evaluate(() => scrollY), y)
+    assert.ok(await visible(p, "#restore-text"))
+    assert.equal(await visible(p, "#dock .modes"), false)
+    assert.deepEqual(await bounds(p, "#restore-text"), slider)
+    assert.equal(await p.evaluate(() => document.activeElement.id), "restore-text")
+    if (mode === "keyboard") await key(p, "Escape")
+    else if (mode === "touch") await p.tap("#restore-text")
+    else await p.click("#restore-text")
+    await p.waitForSelector(".stage", { hidden: true })
+    assert.equal(await visible(p, "#restore-text"), false)
+    assert.deepEqual(await readingState(p), before)
     assert.equal(await visible(p, "#dock"), true)
     const reset = await bounds(p, "#launch img")
     assert.ok(Math.abs(reset.x - b.x) < 1 && Math.abs(reset.y - b.y) < 1)
     if (mode === "keyboard") assert.ok(await visible(p, "#projects"))
     await p.close()
   }
+})
+
+test("repeated collapses keep nested asides, timeline selection, focus and manual slider stops", async () => {
+  const p = await open()
+  await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])
+  for (const id of ["while", "lift", "timeline"]) await p.click(cue(id))
+  await p.click("#scale button:last-child")
+  await p.focus(".ruler")
+  await key(p, "Home")
+  await key(p, "ArrowRight")
+  await settle(p)
+  const before = await readingState(p)
+  assert.equal(before.date, "4 Oct 1999")
+  for (let i = 0; i < 2; i++) {
+    await p.$eval("#launch", (button) => button.click())
+    await p.waitForSelector("#restore-text", { visible: true })
+    await key(p, "Enter")
+    assert.deepEqual(await readingState(p), before)
+    assert.equal(await p.evaluate(() => document.activeElement.className), "ruler")
+    assert.equal(await p.$(".stage"), null)
+  }
+  await p.focus("#mode")
+  await key(p, "ArrowLeft")
+  assert.equal(await visible(p, "#timeline"), false)
+  assert.ok(await visible(p, "#lift"))
+  await p.close()
 })
 
 test("native range takes touch, Markdown stays readable with JavaScript off", async () => {
@@ -669,7 +718,10 @@ test("reloading clears the long text, open sections, scroll and slingshot", asyn
     await p.evaluate(() => document.fonts.ready)
     assert.equal(await p.$eval("#intro", (el) => el.innerText), initial)
     assert.equal(await p.$eval("#mode", (el) => el.value), "0")
-    assert.equal(await p.$("#intro [aria-expanded=true], .stage, #restore"), null)
+    assert.equal(
+      await p.$("#intro [aria-expanded=true], .stage, #restore-text:not([hidden])"),
+      null,
+    )
     assert.equal(await p.evaluate(() => scrollY), 0)
   }
   const b = await bounds(p, "#mode")

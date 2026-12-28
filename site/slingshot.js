@@ -1,5 +1,5 @@
-import Matter from "matter-js"
-const { Engine, Bodies, Body, Composite } = Matter
+import { tumble } from "./tumble.js"
+
 const reduced = matchMedia("(prefers-reduced-motion: reduce)")
 const center = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 })
 
@@ -129,9 +129,6 @@ export function slingshot() {
   const dock = document.querySelector("#dock")
   let drag,
     frame,
-    layer,
-    engine,
-    scroll,
     active = false
   function rest() {
     aim.style.display = "none"
@@ -140,106 +137,27 @@ export function slingshot() {
   rest()
   function reset() {
     cancelAnimationFrame(frame)
-    if (engine) Engine.clear(engine)
-    engine = null
-    layer?.remove()
-    layer = null
     active = false
     drag = null
-    main.inert = false
-    document.documentElement.classList.remove("tumbled")
-    dock.hidden = false
     rest()
-    if (scroll !== undefined) scrollTo(0, scroll)
-    scroll = undefined
-    launch.focus({ preventScroll: true })
-  }
-
-  function tumble(pieces, impact) {
-    scroll = scrollY
-    layer = document.createElement("div")
-    layer.className = "stage"
-    layer.inert = true
-    layer.setAttribute("aria-hidden", "true")
-    document.body.append(layer)
-    const w = innerWidth,
-      h = innerHeight
-    engine = Engine.create({ enableSleeping: true })
-    const wall = (x, y, w, h) => Bodies.rectangle(x, y, w, h, { isStatic: true })
-    Composite.add(engine.world, [
-      wall(w / 2, h + 35, w + 200, 70),
-      wall(-40, 0, 80, 4 * h),
-      wall(w + 40, 0, 80, 4 * h),
-    ])
-    for (const piece of pieces) {
-      const { el, rect } = piece
-      const { x, y } = center(rect)
-      const distance = Math.hypot(x - impact.x, y - impact.y)
-      piece.delay = distance / 1.5
-      piece.body = Bodies.rectangle(x, y, Math.min(rect.width, w - 8), rect.height, {
-        restitution: 0.22,
-        friction: 0.6,
-      })
-      el.style.width = rect.width + "px"
-      el.style.height = rect.height + "px"
-      el.classList.add("piece")
-      layer.append(el)
-    }
-    const sticker = face.cloneNode()
-    const size = face.offsetWidth
-    sticker.width = sticker.height = size
-    sticker.style.transform = ""
-    sticker.className = "piece"
-    layer.append(sticker)
-    const ball = Bodies.circle(impact.x, impact.y, size * 0.4, { restitution: 0.45 })
-    Composite.add(engine.world, ball)
-    Body.setVelocity(ball, { x: 2, y: -4 })
-    main.inert = true
-    document.documentElement.classList.add("tumbled")
-    dock.hidden = true
-    function paint(el, body) {
-      el.style.transform = `translate(${body.position.x}px,${body.position.y}px) translate(-50%,-50%) rotate(${body.angle}rad)`
-    }
-    let elapsed = 0
-    const step = 1000 / 60
-    function advance() {
-      for (const p of pieces) {
-        if (p.released || elapsed < p.delay) continue
-        p.released = true
-        const dx = p.body.position.x - impact.x
-        Body.setVelocity(p.body, {
-          x: Math.sign(dx) * (1 + Math.random() * 3),
-          y: -Math.random() * 4,
-        })
-        Body.setAngularVelocity(p.body, (Math.random() - 0.5) * (p.rect.width > 240 ? 0.015 : 0.16))
-        Composite.add(engine.world, p.body)
-      }
-      Engine.update(engine, step)
-      elapsed += step
-    }
-    const start = performance.now()
-    function tick(now) {
-      const target = reduced.matches ? 6000 : Math.min(6000, now - start)
-      while (elapsed < target) advance()
-      for (const p of pieces) paint(p.el, p.body)
-      paint(sticker, ball)
-      if (elapsed < 6000) frame = requestAnimationFrame(tick)
-    }
-    tick(start)
   }
 
   function fire(pull = restPoint) {
-    if (active) return
+    if (active || dock.hidden) return
     aim.style.display = "none"
     const pieces = fragments(main)
     if (!pieces.length) return rest()
     active = true
+    function impact(point) {
+      active = false
+      tumble(pieces, point, { face, onRestore: rest })
+    }
     const target =
       pull === restPoint
         ? center(pieces[Math.floor(pieces.length / 2)].rect)
         : { x: innerWidth / 2, y: innerHeight / 2 }
     if (reduced.matches) {
-      tumble(pieces, target)
+      impact(target)
       return
     }
     const unit = scale()
@@ -264,7 +182,7 @@ export function slingshot() {
             y <= r.bottom + radius,
         )
         if (hit || reduced.matches) {
-          tumble(pieces, { x, y })
+          impact({ x, y })
           return
         }
         if (x < -25 || x > innerWidth + 25 || y > innerHeight + 80 || t > 3) {
@@ -327,5 +245,5 @@ export function slingshot() {
     if (active || drag) reset()
     else rest()
   })
-  return () => active || !!drag
+  return () => active || !!drag || dock.hidden
 }

@@ -95,11 +95,13 @@ button,
   bottom: var(--bottom);
 }
 .bottom {
+  --dock-width: calc(168px + 2 * var(--rail-target));
   inset-inline: 0;
   justify-content: center;
   pointer-events: none;
 }
 .bottom > * {
+  width: min(100%, var(--dock-width));
   pointer-events: auto;
 }
 body:has(.bottom)::after,
@@ -121,7 +123,38 @@ body:has(.back)::after,
 #dock {
   display: flex;
   justify-content: center;
-  max-width: 100%;
+}
+#dock .modes,
+#dock .dock-action {
+  width: 100%;
+}
+.bottom .dock-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: var(--rail-target);
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  box-shadow: var(--pill-shadow);
+  font-size: var(--text-sm);
+}
+.bottom .dock-action:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
+#restore-text kbd {
+  font: inherit;
+  font-size: 0.75em;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+@media (pointer: coarse) {
+  #restore-text kbd {
+    display: none;
+  }
 }
 #launch {
   position: fixed;
@@ -192,13 +225,8 @@ body:has(.back)::after,
 }
 @media (max-width: 40rem) {
   .bottom {
+    --dock-width: 310px;
     padding-inline: var(--space-sm);
-  }
-  #dock {
-    width: min(100%, 310px);
-  }
-  #dock .modes {
-    width: 100%;
   }
   #launch {
     right: calc(50% - var(--launcher-width) / 2);
@@ -648,8 +676,8 @@ hr {
 html.tumbled {
   overflow-y: hidden;
 }
-.tumbled main {
-  opacity: 0;
+.tumbled .home .column {
+  visibility: hidden;
 }
 .stage {
   position: fixed;

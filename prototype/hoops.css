@@ -1,0 +1,235 @@
+#yap-dunk {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  font: normal 450 18px/1.45 var(--font-body);
+  --red: #db0000;
+  color: var(--red);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 720ms ease,
+    visibility 0s linear 720ms;
+}
+#yap-dunk.playable {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 520ms ease;
+}
+#yap-dunk.playable:not([inert]) button:enabled {
+  pointer-events: auto;
+}
+#yap-dunk .sticker:disabled {
+  cursor: default;
+}
+#yap-dunk .sticker img {
+  pointer-events: none;
+}
+@media (min-width: 960px) and (min-height: 570px) and (hover: hover) and (pointer: fine) {
+  main.home {
+    max-width: calc(var(--game-unit) * 528);
+    padding-inline: calc(var(--game-unit) * 36);
+    --dock-space: 108px;
+  }
+  .home .prose {
+    font-size: calc(18 * var(--game-unit));
+    line-height: 1.45;
+  }
+}
+
+#launch {
+  transition: opacity 320ms ease 320ms;
+}
+body:has(#yap-dunk.playable) #launch {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+#yap-dunk * {
+  box-sizing: border-box;
+}
+#yap-dunk .yc {
+  width: 1000px;
+  height: 610px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -305px 0 0 -500px;
+  overflow: hidden;
+  user-select: none;
+}
+#yap-dunk .hoop,
+#yap-dunk .front,
+#yap-dunk .fork,
+#yap-dunk .strap,
+#yap-dunk .arc,
+#yap-dunk .prompt,
+#yap-dunk .feedback {
+  position: absolute;
+  pointer-events: none;
+}
+#yap-dunk .arc {
+  left: 0;
+  top: 0;
+}
+#yap-dunk .hoop,
+#yap-dunk .front {
+  margin: -130px 0 0 -100px;
+  transform-origin: 100px 130px;
+  transform: scale(var(--hoop));
+}
+#yap-dunk .fork,
+#yap-dunk .strap {
+  margin: -52px 0 0 -50px;
+  transform-origin: 50px 52px;
+  transform: scale(var(--sling));
+}
+#yap-dunk svg {
+  overflow: visible;
+  display: block;
+}
+#yap-dunk button {
+  font: inherit;
+  border: none;
+  padding: 0;
+  background: none;
+  color: inherit;
+}
+#yap-dunk .sticker {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  margin: -46px;
+  left: 0;
+  top: 0;
+  cursor: grab;
+  touch-action: none;
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 2px #0002);
+}
+#yap-dunk .sticker:active {
+  cursor: grabbing;
+}
+#yap-dunk .sticker img {
+  width: 100%;
+  display: block;
+  pointer-events: none;
+}
+#yap-dunk .prompt {
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  transform: rotate(-10deg);
+  text-align: center;
+  width: 96px;
+}
+#yap-dunk .prompt svg {
+  margin: 0 auto;
+}
+#yap-dunk .hoop {
+  filter: drop-shadow(0 4px 2px #4520081c);
+}
+#yap-dunk .score {
+  position: absolute;
+  top: -40px;
+  left: 22px;
+  width: 156px;
+  height: 98px;
+  border-radius: 9px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 55px 24px;
+  padding: 7px 5px 3px;
+  color: #fff8e8;
+  background: linear-gradient(#35312e, #201f1e);
+  border: 2px solid #2a1b14;
+  box-shadow:
+    inset 0 0 0 2px #887567,
+    inset 0 0 0 4px #191513,
+    0 3px 0 #513728,
+    0 5px 0 #4d2e251f;
+}
+#yap-dunk .readout {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3px;
+}
+#yap-dunk .readout + .readout {
+  border-left: 1px solid #61564f;
+}
+#yap-dunk .readout span {
+  font-size: 13px;
+  line-height: 1.1;
+  font-weight: 680;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+#yap-dunk .readout b {
+  color: #ff5342;
+  display: flex;
+  gap: 3px;
+}
+#yap-dunk .readout + .readout b {
+  color: #ffd266;
+}
+#yap-dunk .marks {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+#yap-dunk .marks i {
+  border-radius: 50%;
+  display: block;
+  width: 10px;
+  height: 10px;
+  position: relative;
+  border: 1.4px solid #968d83;
+}
+#yap-dunk .marks i.hit {
+  background: #ffe1a3;
+  border-color: #fff2c5;
+}
+#yap-dunk .marks i.miss {
+  border: none;
+}
+#yap-dunk .marks i.miss:before,
+#yap-dunk .marks i.miss:after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 2px;
+  top: 4px;
+  left: -1px;
+  rotate: 45deg;
+  background: #ff5843;
+  border-radius: 2px;
+}
+#yap-dunk .marks i.miss:after {
+  rotate: -45deg;
+}
+#yap-dunk .feedback {
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+  translate: -50% 0;
+  text-align: center;
+  white-space: nowrap;
+}
+#yap-dunk .warning {
+  position: absolute;
+  font-size: 14px;
+  font-weight: 550;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+#yap-dunk .announce {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

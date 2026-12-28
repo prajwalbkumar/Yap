@@ -1,0 +1,164 @@
+<div id="game-picker" role="group" aria-label="Choose a game or return to reading">
+  <button value="yap" aria-label="Yap" aria-description="Return to reading">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" /></svg
+    >Yap
+  </button>
+  <button value="hoops">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="m5 5 14 14M5 19 19 5M10 2Q12 12 22 14M2 10Q12 12 14 22" /></svg
+    >Hoops
+  </button>
+  <button value="darts">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M13 3a9 9 0 1 0 8 8M12 7a5 5 0 1 0 5 5M12 12l6-6m-1 1V4l4-3v3h3l-4 3Z" /></svg
+    >Darts
+  </button>
+</div>
+<section id="dart-game" aria-label="Darts" hidden>
+  <div class="dart-score">
+    <span>Hits <b id="hits">0</b></span>
+    <div id="throws" aria-label="Five darts" role="img"></div>
+    <span>Best <b id="best-hits">0</b></span>
+  </div>
+  <svg
+    id="target"
+    viewBox="-250 -250 500 500"
+    role="img"
+    aria-label="Dartboard with Prajwal’s face at the centre"
+  >
+    <defs>
+      <linearGradient id="steel" x2="0" y2="1">
+        <stop stop-color="#928377" />
+        <stop offset=".22" stop-color="#f9edda" />
+        <stop offset=".55" stop-color="#ceb79e" />
+        <stop offset=".6" stop-color="#907665" />
+        <stop offset="1" stop-color="#614734" />
+      </linearGradient>
+      <linearGradient id="rim" x2=".2" y2="1">
+        <stop stop-color="#544b42" />
+        <stop offset=".3" stop-color="#302d2a" />
+        <stop offset="1" stop-color="#171514" />
+      </linearGradient>
+      <linearGradient id="barrel" x2="0" y2="1">
+        <stop stop-color="#d68127" />
+        <stop offset=".28" stop-color="#ffef9a" />
+        <stop offset=".55" stop-color="#f4a642" />
+        <stop offset="1" stop-color="#9a4409" />
+      </linearGradient>
+      <pattern id="sisal" patternUnits="userSpaceOnUse" width="27" height="25">
+        <path
+          d="M1 1l2 1m7 3 2-2m9 2-2 0M3 17l1 2m6-9 3 1m6 8 2-2m-10 6 2-2m10-11 2 1"
+          stroke="#fff"
+          stroke-opacity=".15"
+          stroke-linecap="round"
+        />
+        <path
+          d="M6 5l2-1m9-2 1 1M0 10l4 2m11 3 1 1m-9 2 2-3m13 7 3-1m-8-11 1-1M2 22l1 2"
+          stroke="#311e11"
+          stroke-opacity=".16"
+          stroke-linecap="round"
+        />
+      </pattern>
+      <g id="dart" stroke="#442418" stroke-width="1.7" stroke-linejoin="round">
+        <path d="M8-2H102V2H8Z" fill="url(#steel)" />
+        <path d="M1-9Q10-8 13-4V4Q9 8 1 9Z" fill="#ed2818" />
+        <path d="M2-8v16" stroke="#ff9054" stroke-width="2.8" />
+        <rect x="12" y="-4" width="8" height="8" rx="2" fill="url(#steel)" />
+        <path d="M19-4 27-7H55L68-4V4L55 7H27L19 4Z" fill="url(#barrel)" />
+        <path
+          d="M28-6V6m5-12V6m5-12V6m5-12V6m5-12V6m5-12V6"
+          stroke-opacity=".7"
+          stroke-width="2.5"
+        />
+        <path d="M66-3H96V3H66Z" fill="#fdf5d7" />
+        <path d="M70-3V3M75-3V3" stroke="#da210e" stroke-width="3" />
+        <path fill="#ff4320" d="M84 0l16-16q3-3 7-3h21l-9 19Z" />
+        <path fill="#c81406" d="M84 0l16 15q3 3 7 3h21l-9-18Z" />
+        <path d="M104-17h6l-14 15h-6Zm-14 19h6l14 14h-6Z" fill="#fff6dd" stroke="none" />
+        <path d="M94 0 113-5 127 0 113 5Z" fill="#fc8229" />
+      </g>
+    </defs>
+    <g id="board">
+      <circle cy="5" r="246" fill="url(#steel)" stroke="#37291d" stroke-width="3" />
+      <circle r="246" fill="url(#rim)" stroke="#261d18" stroke-width="3" />
+      <circle r="241" fill="none" stroke="#938674" stroke-width="1.5" />
+      <circle r="202" fill="#262321" stroke="#140f0d" stroke-width="5" />
+      <g id="sectors"></g>
+      <circle r="201" fill="url(#sisal)" />
+      <g id="wires" stroke="url(#steel)" fill="none" stroke-width="2.8">
+        <circle r="202" />
+        <circle r="186" />
+        <circle r="133" />
+        <circle r="117" />
+      </g>
+      <circle r="87" stroke="#38241a" stroke-width="3" fill="#e92c1a" />
+      <circle r="86" stroke="url(#steel)" stroke-width="3" fill="none" />
+      <circle r="76" fill="#fff1ce" stroke="#802319" stroke-width="1.5" />
+      <image
+        id="face-target"
+        href="/assets/slingshot-sticker.png"
+        x="-78"
+        y="-78"
+        width="156"
+        height="156"
+      />
+    </g>
+    <g id="impacts"></g>
+    <g fill="#db0000" aria-hidden="true">
+      <path
+        id="dart-path"
+        fill="none"
+        stroke="#db0000"
+        stroke-linecap="round"
+        stroke-dasharray=".1 17"
+        stroke-width="4.5"
+        vector-effect="non-scaling-stroke"
+      />
+      <path
+        id="dart-block"
+        d="M-6 -6 6 6M-6 6 6-6"
+        fill="none"
+        stroke="#db0000"
+        stroke-linecap="round"
+        stroke-width="3"
+        style="display: none"
+      />
+    </g>
+    <g id="sight" fill="none" stroke-linecap="round">
+      <defs>
+        <path
+          id="scope"
+          d="M-19 0a19 19 0 1 0 38 0 19 19 0 1 0-38 0M-29 0h19m20 0h19M0-29v19M0 10v19"
+        />
+      </defs>
+      <use href="#scope" stroke="#231913" stroke-width="7" />
+      <use href="#scope" stroke="#ffed40" stroke-width="3.6" />
+      <circle r="4.5" fill="#ffe021" stroke="#33261a" stroke-width="2" />
+    </g>
+    <g id="in-flight"><use href="#dart" /></g>
+  </svg>
+  <div id="dart-note" role="status">Aim for my face!</div>
+  <svg
+    class="dart-hint"
+    width="48"
+    height="46"
+    viewBox="0 0 48 46"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M4 6 Q8 38 39 37 M30 29 L41 37 L30 43" />
+  </svg>
+  <button id="dart-trigger" class="dock-action" aria-describedby="dart-instructions">
+    Drag to aim · Release to throw
+  </button>
+  <span id="dart-instructions"
+    >Aim at the sticker using a drag or the arrow keys. Release or press Enter to throw. Five throws
+    per round.</span
+  >
+</section>

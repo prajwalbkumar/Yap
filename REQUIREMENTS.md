@@ -77,7 +77,8 @@ Give readers a playful way to make Yap’s text and sections fall under gravity.
 - Seat [Prajwal’s sticker](assets/slingshot-sticker.png) in the slingshot with zero initial pull. Keep the bands behind the face. Use the buzz cut aside as the hint.
 - Start the launch gesture on the sticker. Pull back to aim and release to launch in the opposite direction. Support pointer and touch dragging, plus a keyboard launch with a preset aim.
 - When the sticker hits homepage content, start the collapse at the point of impact. Let text fragments and section blocks tumble, collide, and settle in a pile at the bottom of the viewport. The effect extends across the displayed homepage content at every slider stop.
-- Escape clears the pile in place. Omit a restore button. Reload returns to the original paragraph. With reduced motion, skip the flight and fall animation.
+- Whenever a collision breaks the text, replace the bottom slider with **Restore text** on desktop and mobile. Activating it or pressing Escape returns the reader to the same passages, open sections, slider stop, timeline date and scale, scroll position and focus. Reload returns to the original paragraph. With reduced motion, skip the flight, fall and return animations.
+- In the dunk game, keep the score on the backboard. At the end of a round, show only **Play again** in the slider’s place. If the final shot breaks the text, show **Restore text** first, then **Play again**. Keep the recorded result when restoring.
 
 ## Project and blog pages
 
@@ -143,7 +144,7 @@ Take inspiration from [Utrecht](https://utrecht.jp/) for its white background, r
 - Open a marked phrase, then open another phrase inside it. Check that each step reveals relevant text in place and that a separate subject stays collapsed. Fold the first phrase back and verify keyboard focus stays on its control.
 - When Work and Projects are available, reach their marked words through the opening prose. Open them in reverse order and verify that each reveals its own section after the passage, both sections appear in prose order, and the next passage follows them. Close each section independently.
 - Open the CV in one action from Less, including on a landscape phone. Find experience, teaching, education and qualifications there.
-- Launch the sticker. Verify the impact starts the collapse and the pieces settle. Press Escape to return to the same position. Repeat with touch and reduced motion.
+- Launch the sticker. Verify the impact starts the collapse and the pieces settle. Try **Restore text** and Escape after separate impacts. Check that the reading state, timeline, focus and scroll position survive both. Repeat with touch and reduced motion.
 - Open a project detail page and a blog post directly. In each case, activate the bottom-left sticker link and verify that it opens the homepage.
 - Reveal the timeline and verify that the initial scale spans birth to the present with major milestones. Scroll to a period, zoom through month and day scales, and verify that finer dates and events appear around the same date. Zoom back out and verify that the overview returns.
 - Scroll to a passage in a long-form post and zoom out. Verify that its summary appears in place at a readable size and that zooming back in restores the full passage without losing the reading position. Check that ordinary scrolling moves through the post at either scale.
