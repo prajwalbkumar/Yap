@@ -4,13 +4,7 @@ import { obstacles, trace } from "./dart-flight.js"
 
 const get = (id) => document.getElementById(id)
 const key = "yap:darts:v1"
-const starts = [
-  [-103, 118],
-  [124, 75],
-  [-60, 149],
-  [93, 134],
-  [-142, 61],
-]
+const starts = [103, -124, 60, -93, 142]
 const sectors = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5]
 function buildBoard() {
   function point(radius, angle) {
@@ -115,7 +109,7 @@ function readRound() {
   } catch {}
   return { shots: [], best: 0 }
 }
-export function darts(desktop, updateDock) {
+export function darts(updateDock) {
   buildBoard()
   const game = get("dart-game"),
     target = get("target"),
@@ -175,31 +169,19 @@ export function darts(desktop, updateDock) {
   function positionDart() {
     if (game.hidden || phase !== "idle") return
     const r = target.getBoundingClientRect(),
-      n = note.getBoundingClientRect(),
+      box = button.getBoundingClientRect(),
       unit = 500 / r.width
-    if (desktop.matches) {
-      const box = button.getBoundingClientRect()
-      const length = Math.min(126, innerWidth * 0.112)
-      origin = {
-        x: (box.left + box.width / 2 - length * 0.47 - r.left - r.width / 2) * unit,
-        y: (box.top + box.height / 2 - length * 0.15 - r.top - r.height / 2) * unit,
-        k: (length * unit) / 128,
-        angle: 17,
-        unit,
-        cx: r.left + r.width / 2,
-        cy: r.top + r.height / 2,
-      }
-      transform(projectile, origin.x, origin.y, origin.angle, origin.k)
-      return
-    }
-    const space = parseFloat(getComputedStyle(note).paddingLeft)
+    const length = Math.min(126, innerWidth * 0.112)
     origin = {
-      x: (n.left + space - 14 - r.left - r.width / 2) * unit,
-      y: (n.top + n.height * 0.27 - r.top - r.height / 2) * unit,
-      k: (space * unit) / 166,
-      angle: 162,
+      x: (box.left + box.width / 2 - length * 0.47 - r.left - r.width / 2) * unit,
+      y: (box.top + box.height / 2 - length * 0.15 - r.top - r.height / 2) * unit,
+      k: (length * unit) / 128,
+      angle: 17,
+      unit,
+      cx: r.left + r.width / 2,
+      cy: r.top + r.height / 2,
     }
-    transform(projectile, origin.x, origin.y, 162, origin.k)
+    transform(projectile, origin.x, origin.y, origin.angle, origin.k)
   }
   function reset() {
     clearTimeout(timer)
@@ -214,26 +196,19 @@ export function darts(desktop, updateDock) {
     button.classList.toggle("again", ended())
     updateDock()
     button.textContent = ended() ? "Play again" : "Drag to aim · Release to throw"
-    get("dart-instructions").textContent = desktop.matches
-      ? "Drag up to lift the dart and sideways to aim. A red cross means the dart will hit text. Release to throw, or use the arrow keys and Enter."
-      : "Aim at the sticker using a drag or the arrow keys. Release or press Enter to throw. Five throws per round."
     note.classList.toggle("result", ended())
     note.textContent = ended()
       ? count() === 5
         ? "Perfect round!"
         : "Round complete"
-      : desktop.matches
-        ? "Drag up to aim"
-        : "Aim for my face!"
+      : "Drag up to aim"
     visible(sight, !ended())
     visible(projectile, !ended())
     if (!ended()) {
-      const [dx, y] = starts[shots.length]
-      const x = desktop.matches ? -dx : dx
-      aim = { x, y: desktop.matches ? 148 : y }
+      aim = { x: starts[shots.length], y: 148 }
       pointAt(aim.x, aim.y)
-      positionDart()
     }
+    positionDart()
     paintScore()
   }
   function pointAt(x, y) {
@@ -296,11 +271,14 @@ export function darts(desktop, updateDock) {
     const pieces = fragments(get("intro"))
     field = { pieces, words: obstacles(pieces) }
   }
-  function aimDesktop() {
+  function updateAim() {
     // Upward motion controls both the initial direction and the landing
     // height. Each throw begins at a different angle.
     const rise = [149, 161, 154, 172, 147][shots.length] * Math.min(1, innerHeight / 760)
-    aim = { x: -starts[shots.length][0] + lateral * origin.unit, y: 148 * (1 - lift / rise) }
+    aim = {
+      x: starts[shots.length] + lateral * origin.unit,
+      y: 148 * (1 - lift / rise),
+    }
   }
   function route() {
     const { cx, cy, x, y, unit, k } = origin
@@ -367,7 +345,17 @@ export function darts(desktop, updateDock) {
       onRestore: reset,
     })
   }
-  function desktopFlight(p) {
+  function fire() {
+    drag = null
+    game.classList.replace("aiming", "throwing")
+    phase = "flight"
+    visible(sight, false)
+    note.classList.add("result")
+    note.textContent = ""
+    button.textContent = "Throwing…"
+    const p = reticle
+    guide.removeAttribute("d")
+    visible(warning, false)
     measureWords()
     const { pose, impact, stop } = route()
     const start = performance.now()
@@ -381,43 +369,15 @@ export function darts(desktop, updateDock) {
     }
     advance(start)
   }
-  function fire() {
-    drag = null
-    game.classList.replace("aiming", "throwing")
-    phase = "flight"
-    visible(sight, false)
-    note.classList.add("result")
-    note.textContent = ""
-    button.textContent = "Throwing…"
-    const p = reticle
-    guide.removeAttribute("d")
-    visible(warning, false)
-    if (desktop.matches) return desktopFlight(p)
-    if (reduced.matches) return land(p)
-    const start = performance.now(),
-      turn = ((angleAt(p, shots.length) - 162 + 540) % 360) - 180
-    function advance(now) {
-      const t = Math.min(1, Math.max(0, (now - start) / 320)),
-        u = 1 - (1 - t) ** 1.6
-      transform(
-        projectile,
-        origin.x + (p.x - origin.x) * u,
-        origin.y + (p.y - origin.y) * u - 60 * Math.sin(t * Math.PI),
-        162 + turn * u,
-        origin.k + (0.91 - origin.k) * u,
-      )
-      if (t === 1) land(p)
-      else frame = requestAnimationFrame(advance)
-    }
-    frame = requestAnimationFrame(advance)
-  }
   function track(now, release = false) {
     if (!drag) return
     const t = (now - drag.start) / 1000
     const drift = reduced.matches ? 0 : (14 + shots.length * 7) * Math.min(1, t * 2)
     pointAt(aim.x + drift * Math.sin(4.8 * t), aim.y + drift * 0.82 * Math.sin(6.1 * t))
-    if (desktop.matches && !release) preview()
-    if (!release) frame = requestAnimationFrame(track)
+    if (!release) {
+      preview()
+      frame = requestAnimationFrame(track)
+    }
   }
   function down(e) {
     if (!e.isPrimary || e.button !== 0 || game.hidden || !["idle", "keys"].includes(phase)) return
@@ -429,49 +389,37 @@ export function darts(desktop, updateDock) {
       lateral,
       x: e.clientX,
       y: e.clientY,
-      ox: aim.x,
-      oy: aim.y,
       start: performance.now(),
-      unit: 500 / Math.min(360, target.getBoundingClientRect().width),
     }
     game.classList.add("aiming")
-    if (desktop.matches) measureWords()
+    measureWords()
     button.textContent = "Release to throw"
     track(drag.start)
   }
   function move(e) {
     if (drag?.id !== e.pointerId) return
-    if (desktop.matches) {
-      lateral = drag.lateral + e.clientX - drag.x
-      lift = drag.lift + drag.y - e.clientY
-      aimDesktop()
+    lateral = drag.lateral + e.clientX - drag.x
+    lift = drag.lift + drag.y - e.clientY
+    updateAim()
+  }
+  button.addEventListener("pointerdown", down)
+  button.addEventListener("pointermove", move)
+  button.addEventListener("pointerup", (e) => {
+    if (drag?.id !== e.pointerId) return
+    if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) {
+      reset()
       return
     }
-    aim = {
-      x: drag.ox + (e.clientX - drag.x) * drag.unit,
-      y: drag.oy + (e.clientY - drag.y) * drag.unit,
-    }
+    move(e)
+    cancelAnimationFrame(frame)
+    track(performance.now(), true)
+    fire()
+  })
+  const cancel = (e) => {
+    if (drag?.id === e.pointerId) reset()
   }
-  for (const pad of [game, button]) {
-    pad.addEventListener("pointerdown", down)
-    pad.addEventListener("pointermove", move)
-    pad.addEventListener("pointerup", (e) => {
-      if (drag?.id !== e.pointerId) return
-      if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) {
-        reset()
-        return
-      }
-      move(e)
-      cancelAnimationFrame(frame)
-      track(performance.now(), true)
-      fire()
-    })
-    const cancel = (e) => {
-      if (drag?.id === e.pointerId) reset()
-    }
-    pad.addEventListener("pointercancel", cancel)
-    pad.addEventListener("lostpointercapture", cancel)
-  }
+  button.addEventListener("pointercancel", cancel)
+  button.addEventListener("lostpointercapture", cancel)
   button.onclick = (e) => {
     if (phase === "end") {
       shots.length = 0
@@ -479,38 +427,35 @@ export function darts(desktop, updateDock) {
       save()
       reset()
     } else if (e.detail === 0 && phase === "keys") fire()
-    else if (phase === "idle" && !desktop.matches) note.textContent = "Drag to aim"
   }
   window.addEventListener("keydown", (e) => {
     if (game.hidden) return
-    if (desktop.matches && e.target.closest?.(".modes")) return
+    if (e.target.closest?.(".modes")) return
     if (e.key === "Escape" && (phase === "aim" || phase === "keys")) {
       e.preventDefault()
       reset()
       return
     }
     if (phase !== "idle" && phase !== "keys") return
-    const dir = { ArrowUp: [0, -1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowDown: [0, 1] }[
-      e.key
-    ]
+    const dir = {
+      ArrowUp: [0, -1],
+      ArrowLeft: [-1, 0],
+      ArrowRight: [1, 0],
+      ArrowDown: [0, 1],
+    }[e.key]
     if (!dir) return
     e.preventDefault()
     phase = "keys"
     button.focus({ preventScroll: true })
     button.textContent = "Enter to throw"
     const step = e.shiftKey ? 3 : 12
-    if (desktop.matches) {
-      if (!field) measureWords()
-      game.classList.add("aiming")
-      lateral += (dir[0] * step) / origin.unit
-      lift -= dir[1] * step
-      aimDesktop()
-      pointAt(aim.x, aim.y)
-      preview()
-      return
-    }
-    pointAt(reticle.x + step * dir[0], reticle.y + step * dir[1])
-    aim = reticle
+    if (!field) measureWords()
+    game.classList.add("aiming")
+    lateral += (dir[0] * step) / origin.unit
+    lift -= dir[1] * step
+    updateAim()
+    pointAt(aim.x, aim.y)
+    preview()
   })
   window.addEventListener("blur", () => {
     if (drag) reset()
@@ -526,7 +471,7 @@ export function darts(desktop, updateDock) {
     if (p) addImpact(p, i)
   })
   return {
-    needsDock: () => !desktop.matches || phase === "end",
+    needsDock: () => phase === "end",
     show(active) {
       button.hidden = game.hidden = !active
       reset()

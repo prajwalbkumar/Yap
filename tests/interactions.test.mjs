@@ -1001,25 +1001,40 @@ test("homepage games share text restoration and keep their own scores", async (t
   assert.equal(await p.$eval("#launch", (el) => getComputedStyle(el).visibility), "visible")
 })
 
-test("touch homepage offers Darts and restores reading after the throw", async (t) => {
+test("phones and touch tablets stay in the reading view even on direct game links", async (t) => {
   const p = await open(375, "", true)
   t.after(() => p.close())
-  assert.equal(await visible(p, "#game-picker [value=hoops]"), false)
-  await p.tap("#game-picker [value=darts]")
-  const r = await bounds(p, "#dart-trigger")
-  const x = r.x + r.width / 2,
-    y = r.y + r.height / 2
-  await p.touchscreen.touchStart(x, y)
-  await p.touchscreen.touchMove(x + 73, y - 83)
-  await p.touchscreen.touchEnd()
-  await p.waitForFunction(() => document.querySelector("#hits").textContent === "1")
-  await p.tap("#game-picker [value=yap]")
-  assert.equal(await visible(p, "#mode"), true)
-  assert.equal(await visible(p, "#dart-game"), false)
-  await p.setViewport({ width: 320, height: 568, hasTouch: true, isMobile: true })
-  const intro = await bounds(p, "#intro")
-  assert.ok((await bounds(p, "#game-picker")).bottom < intro.top)
-  assert.ok(intro.bottom < (await bounds(p, "#launch")).top)
+  for (const [width, height, hash] of [
+    [375, 800, ""],
+    [1024, 768, "#hoops"],
+    [667, 375, "#darts"],
+    [320, 568, "#darts"],
+  ]) {
+    await p.setViewport({ width, height, hasTouch: true, isMobile: true })
+    await p.goto(root + hash)
+    await p.evaluate(() => document.fonts.ready)
+    assert.equal(await p.$("#game-picker, #dart-game, #yap-dunk"), null)
+    assert.equal(await visible(p, "#mode"), true)
+    assert.equal(await p.$eval("#launch", (el) => getComputedStyle(el).visibility), "visible")
+  }
+  assert.ok((await bounds(p, "#intro")).bottom < (await bounds(p, "#launch")).top)
   await p.tap(cue("cv"))
   assert.ok(await visible(p, "#cv"))
+})
+
+test("desktop games appear and disappear as the window crosses the desktop breakpoint", async (t) => {
+  const p = await open(800, "#darts")
+  t.after(() => p.close())
+  assert.equal(await p.$("#game-picker"), null)
+  for (const mode of ["darts", "hoops"]) {
+    await p.setViewport({ width: 1280, height: 800 })
+    await p.waitForSelector("#game-picker", { visible: true })
+    if (mode === "hoops") await p.click("#game-picker [value=hoops]")
+    await p.waitForSelector(mode === "darts" ? "#dart-trigger" : "#yap-dunk.playable")
+    await p.setViewport({ width: 800, height: 600 })
+    await p.waitForSelector("#game-picker", { hidden: true })
+    assert.equal(await visible(p, "#dart-trigger"), false)
+    assert.equal(await p.$("#yap-dunk.playable, .game-layout, .dart-mode"), null)
+    assert.equal(await visible(p, "#mode"), true)
+  }
 })

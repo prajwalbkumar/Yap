@@ -55,10 +55,10 @@ If the sticker knocks the text down, **Restore text** replaces the bottom slider
 
 ### Play on the homepage
 
-At Less, use the selector above the paragraph to switch between **Yap**, **Hoops** and **Darts**. Yap is the default reading view. Opening a passage or increasing the slider hides the games until you return to Less. Each game keeps its own five-shot round and best score in the current tab.
+On desktop at Less, use the selector above the paragraph to switch between **Yap**, **Hoops** and **Darts**. Yap is the default reading view. Phones and touch tablets keep the reading slider and original slingshot without a game selector. Opening a passage or increasing the slider hides the games until you return to Less. Each game keeps its own five-shot round and best score in the current tab.
 
 - [Hoops](http://127.0.0.1:4173/#hoops) appears on a desktop with a mouse and at least 960 × 570 pixels of space. Pull the sticker down and away from the hoop, then release. The backboard tracks your dunks.
-- [Darts](http://127.0.0.1:4173/#darts) works on desktop and mobile. Drag the dart up to clear the words and sideways to aim at the sticker. On a phone, drag the bottom control to steer the sight. Release to throw.
+- [Darts](http://127.0.0.1:4173/#darts) uses the same desktop requirements as Hoops. Drag the dart up to clear the words and sideways to aim at the sticker. Release to throw.
 
 You can also aim with the arrow keys and press Enter to shoot. A red cross on the desktop trajectory marks a word that will break. Hitting the text costs one attempt. Restore the words to continue, then use **Play again** in the bottom dock after your last shot.
 

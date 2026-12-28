@@ -7,6 +7,20 @@ import "./hoops.css"
 import "./darts.css"
 
 export function games(slingBusy) {
+  const desktop = matchMedia(
+    "(min-width:960px) and (min-height:570px) and (hover:hover) and (pointer:fine)",
+  )
+  if (desktop.matches) return desktopGames(slingBusy, desktop)
+
+  // Leave the mobile reading page alone, including visits via game links.
+  let busy = slingBusy
+  desktop.addEventListener("change", () => {
+    busy = desktopGames(slingBusy, desktop)
+  }, { once: true })
+  return () => busy()
+}
+
+function desktopGames(slingBusy, desktop) {
   // Keep the reading cues first in the keyboard order.
   document.body.insertAdjacentHTML("beforeend", dartsMarkup + hoopsMarkup)
   const root = document.getElementById("yap-dunk")
@@ -75,9 +89,6 @@ export function games(slingBusy) {
       slider.focus({ preventScroll: true })
     }
   })
-  const desktop = matchMedia(
-    "(min-width:960px) and (min-height:570px) and (hover:hover) and (pointer:fine)",
-  )
   let bounds = [],
     page,
     blocked,
@@ -90,7 +101,7 @@ export function games(slingBusy) {
   let mode = fromHash()
   let playingDarts = false
   const picker = document.getElementById("game-picker")
-  const dartGame = darts(desktop, updateDock)
+  const dartGame = darts(updateDock)
   function atStart() {
     return (
       slider.valueAsNumber === 0 &&
@@ -129,23 +140,16 @@ export function games(slingBusy) {
   })
   function updateCourt(immediate = false) {
     clearTimeout(wake)
-    const current = mode === "hoops" && !desktop.matches ? "yap" : mode
-    document.documentElement.classList.toggle("game-layout", current !== "yap" && desktop.matches)
-    const visible = atStart()
+    document.documentElement.classList.toggle("game-layout", mode !== "yap" && desktop.matches)
+    const visible = desktop.matches && atStart()
     picker.hidden = !visible
     for (const button of picker.querySelectorAll("button")) {
-      button.hidden = button.value === "hoops" && !desktop.matches
-      button.setAttribute("aria-pressed", button.value === current)
+      button.setAttribute("aria-pressed", button.value === mode)
     }
-    const active = visible && current === "darts"
-    const sides = active && desktop.matches
-    if (
-      playingDarts !== active ||
-      document.documentElement.classList.contains("dart-sides") !== sides
-    ) {
+    const active = visible && mode === "darts"
+    if (playingDarts !== active) {
       playingDarts = active
       document.documentElement.classList.toggle("dart-mode", active)
-      document.documentElement.classList.toggle("dart-sides", sides)
       dartGame.show(active)
     }
     if (!collapsed()) {
