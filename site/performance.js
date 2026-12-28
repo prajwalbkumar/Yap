@@ -33,7 +33,9 @@ function greeting(stage) {
 
   // Fit the longest reading once, before any of the shorter ones appear.
   const width = line.getBoundingClientRect().width
-  const available = sheet.clientWidth - 36
+  const style = getComputedStyle(sheet)
+  const available =
+    sheet.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
   if (width > available) {
     line.style.fontSize = (parseFloat(getComputedStyle(line).fontSize) * available) / width + "px"
   }
@@ -370,6 +372,27 @@ export function performances(slider, busy) {
     try {
       sessionStorage.setItem("yap:entry", "1")
     } catch {}
-    play(true)
+    // Measure the final typeface, including both insertions, before setting
+    // the widths and the point the sticker must hit. Input still skips entry
+    // while the font is in transit, and a stalled font can't hide the page.
+    const skip = () => {
+      clearTimeout(timeout)
+      root.classList.remove("arriving")
+      current = null
+      arm()
+    }
+    current = skip
+    const timeout = setTimeout(skip, 1500)
+    document.fonts.load('450 46px "Inter"').then(
+      () => {
+        if (current !== skip) return
+        clearTimeout(timeout)
+        if (root.classList.contains("arriving") && !reduced.matches) play(true)
+        else skip()
+      },
+      () => {
+        if (current === skip) skip()
+      },
+    )
   } else arm()
 }

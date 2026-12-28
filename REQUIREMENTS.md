@@ -79,6 +79,9 @@ Give readers a playful way to make Yap’s text and sections fall under gravity.
 - When the sticker hits homepage content, start the collapse at the point of impact. Let text fragments and section blocks tumble, collide, and settle in a pile at the bottom of the viewport. The effect extends across the displayed homepage content at every slider stop.
 - Whenever a collision breaks the text, replace the bottom slider with **Restore text** on desktop and mobile. Activating it or pressing Escape returns the reader to the same passages, open sections, slider stop, timeline date and scale, scroll position and focus. Reload returns to the original paragraph. With reduced motion, skip the flight, fall and return animations.
 - In the dunk game, keep the score on the backboard. At the end of a round, show only **Play again** in the slider’s place. If the final shot breaks the text, show **Restore text** first, then **Play again**. Keep the recorded result when restoring.
+- Start in Yap. Offer Hoops and Darts on desktop and Darts on phones when the paragraph is fully collapsed. Hide the game controls during the greeting and expanded reading. Pause idle motion during gameplay.
+- In desktop Darts, place the target left of the paragraph and the draggable dart to its right. Let players control lift, show the flight path and break text on contact. On phones give the board its own view with a drag control below it. Only hits on the face sticker score.
+- Keep separate five-attempt rounds and best scores per tab. A throw that hits text counts as a miss. Preserve both rounds when switching games or restoring text.
 
 ## Project and blog pages
 

@@ -76,13 +76,16 @@ try {
       !location.hash && !document.referrer.startsWith(location.origin + "/") &&
       !sessionStorage.getItem("yap:entry") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.documentElement.classList.add("arriving")
-    setTimeout(() => document.documentElement.classList.remove("arriving"), 5000)
+    setTimeout(() => {
+      if (!document.querySelector(".performance")) document.documentElement.classList.remove("arriving")
+    }, 5000)
   }
 } catch {}
 </script>`
     : ""
 }
 <link rel="stylesheet" href="/style.css">
+${home ? '<link rel="stylesheet" href="/home.css">' : ""}
 <noscript><style>.bottom,#intro{display:none}</style></noscript>
 <script type="module" src="/${home ? "home" : "article"}.js"></script>
 </head><body>${body}${home ? dock : `<a class="back" href="/">${sticker}Back to Yap</a>`}</body></html>`

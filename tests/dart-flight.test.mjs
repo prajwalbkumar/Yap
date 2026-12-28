@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { obstacles, trace } from "../prototype/dart-flight.js"
+import { obstacles, trace } from "../site/games/dart-flight.js"
 
 const origin = { x: 1050, y: 340, scale: 1 }
 const target = { x: 160, y: 360, scale: 0.43 }

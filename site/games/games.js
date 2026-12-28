@@ -1,7 +1,14 @@
-import { fragments } from "../site/slingshot.js"
-import { tumble } from "../site/tumble.js"
+import { fragments } from "../slingshot.js"
+import { tumble } from "../tumble.js"
 import { darts } from "./darts.js"
+import hoopsMarkup from "./hoops.html"
+import dartsMarkup from "./darts.html"
+import "./hoops.css"
+import "./darts.css"
+
 export function games(slingBusy) {
+  // Keep the reading cues first in the keyboard order.
+  document.body.insertAdjacentHTML("beforeend", dartsMarkup + hoopsMarkup)
   const root = document.getElementById("yap-dunk")
   const el = (name) => root.querySelector("." + name)
   const court = el("yc"),
@@ -78,7 +85,9 @@ export function games(slingBusy) {
     pile,
     enabled = false,
     wake
-  let mode = location.hash === "#darts" ? "darts" : desktop.matches ? "hoops" : "yap"
+  const fromHash = () =>
+    location.hash === "#darts" ? "darts" : location.hash === "#hoops" ? "hoops" : "yap"
+  let mode = fromHash()
   let playingDarts = false
   const picker = document.getElementById("game-picker")
   const dartGame = darts(desktop, updateDock)
@@ -97,18 +106,17 @@ export function games(slingBusy) {
   function choose(next) {
     if (slingBusy() || phase === "drag" || phase === "flying" || !atStart()) return
     mode = next
-    if (mode === "darts" || location.hash === "#darts") {
+    if (mode !== "yap" || fromHash() !== "yap") {
       history.replaceState(
         history.state,
         "",
-        location.pathname + location.search + (mode === "darts" ? "#darts" : ""),
+        location.pathname + location.search + (mode === "yap" ? "" : "#" + mode),
       )
     }
     updateCourt(true)
   }
   window.addEventListener("hashchange", () => {
-    if (location.hash === "#darts") choose("darts")
-    else if (playingDarts) choose("yap")
+    choose(fromHash())
   })
   for (const button of picker.querySelectorAll("button")) {
     button.onclick = () => choose(button.value)
@@ -122,6 +130,7 @@ export function games(slingBusy) {
   function updateCourt(immediate = false) {
     clearTimeout(wake)
     const current = mode === "hoops" && !desktop.matches ? "yap" : mode
+    document.documentElement.classList.toggle("game-layout", current !== "yap" && desktop.matches)
     const visible = atStart()
     picker.hidden = !visible
     for (const button of picker.querySelectorAll("button")) {
@@ -243,7 +252,7 @@ export function games(slingBusy) {
   function save() {
     const data = { results: [...results], best }
     try {
-      sessionStorage.setItem("yap:dunk:preview", JSON.stringify(data))
+      sessionStorage.setItem("yap:hoops:v1", JSON.stringify(data))
     } catch {}
   }
   function load(data) {
@@ -642,7 +651,8 @@ export function games(slingBusy) {
   setup()
   resize()
   try {
-    load(JSON.parse(sessionStorage.getItem("yap:dunk:preview")))
+    load(JSON.parse(sessionStorage.getItem("yap:hoops:v1")))
   } catch {}
   updateCourt(true)
+  return () => slingBusy() || playingDarts || enabled
 }

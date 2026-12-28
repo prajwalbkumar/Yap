@@ -138,3 +138,37 @@ test("reduced motion skips both performances", async (t) => {
   assert.equal(await p.$(".performance"), null)
   assert.equal(await p.evaluate(() => !!window.idle), false)
 })
+
+test("the full loading sentence fits the sheet at phone and desktop widths", async (t) => {
+  for (const width of [320, 1280]) {
+    const p = await open(t, { width })
+    await p.waitForFunction(
+      () =>
+        [...document.querySelectorAll(".salute .addition")].filter(
+          (el) => parseFloat(getComputedStyle(el.lastElementChild).opacity) === 1,
+        ).length === 2,
+    )
+    const metrics = await p.evaluate(() => {
+      const line = document.querySelector(".salute")
+      const r = line.getBoundingClientRect()
+      const sheet = line.parentElement.getBoundingClientRect()
+      return {
+        ready: document.fonts.check('450 46px "Inter"'),
+        sizes: [
+          ...new Set(
+            Array.from(line.querySelectorAll("i"), (el) =>
+              parseFloat(getComputedStyle(el).fontSize),
+            ),
+          ),
+        ],
+        inset: Math.min(r.left - sheet.left, sheet.right - r.right),
+        offset: Math.abs(r.left + r.width / 2 - innerWidth / 2),
+      }
+    })
+    assert.ok(metrics.ready)
+    assert.equal(metrics.sizes.length, 1)
+    assert.ok(metrics.sizes[0] >= (width === 320 ? 18 : 42))
+    assert.ok(metrics.inset >= 15 && metrics.offset < 1, JSON.stringify(metrics))
+    await p.keyboard.press("Escape")
+  }
+})

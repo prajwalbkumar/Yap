@@ -1,5 +1,5 @@
-import { fragments } from "../site/slingshot.js"
-import { tumble } from "../site/tumble.js"
+import { fragments } from "../slingshot.js"
+import { tumble } from "../tumble.js"
 import { obstacles, trace } from "./dart-flight.js"
 
 const get = (id) => document.getElementById(id)

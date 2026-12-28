@@ -954,9 +954,9 @@ article .sr-only {
   z-index: 2;
 }
 .salute {
-  align-self: center;
+  justify-self: center;
   text-align: center;
-  font-size: clamp(1.25rem, 7vw, 2.875rem);
+  font-size: clamp(1.25rem, 7.5vw, 2.875rem);
   font-weight: 450;
   line-height: 1.35;
   letter-spacing: -0.045em;
@@ -965,7 +965,8 @@ article .sr-only {
   justify-content: center;
   align-items: baseline;
   width: max-content;
-  margin-inline: auto;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 .salute span {
   flex: none;
@@ -986,6 +987,16 @@ article .sr-only {
   min-height: 100dvh;
   margin-inline: auto;
   padding-inline: calc(var(--gutter) + 1px);
+}
+.performance[data-scene="entry"] .home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+.performance[data-scene="entry"] .home::before,
+.performance[data-scene="entry"] .home::after {
+  content: none;
 }
 .performance .sample-track {
   background: var(--color-accent);

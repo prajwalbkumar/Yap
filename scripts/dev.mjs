@@ -56,7 +56,10 @@ createServer(async (req, res) => {
 let timer
 async function listen(path) {
   for await (const change of watch(path, { recursive: true })) {
-    if (!/\.(md|css|js|mjs|png|json)$/.test(change.filename) || change.filename.includes(".obsidian"))
+    if (
+      !/\.(md|html|css|js|mjs|png|json)$/.test(change.filename) ||
+      change.filename.includes(".obsidian")
+    )
       continue
     clearTimeout(timer)
     timer = setTimeout(() => {

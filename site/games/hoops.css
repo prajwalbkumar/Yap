@@ -28,12 +28,12 @@
   pointer-events: none;
 }
 @media (min-width: 960px) and (min-height: 570px) and (hover: hover) and (pointer: fine) {
-  main.home {
+  .game-layout main.home {
     max-width: calc(var(--game-unit) * 528);
     padding-inline: calc(var(--game-unit) * 36);
     --dock-space: 108px;
   }
-  .home .prose {
+  .game-layout .home .prose {
     font-size: calc(18 * var(--game-unit));
     line-height: 1.45;
   }
@@ -91,7 +91,7 @@ body:has(#yap-dunk.playable) #launch {
   display: block;
 }
 #yap-dunk button {
-  font: inherit;
+  font-weight: var(--weight-action);
   border: none;
   padding: 0;
   background: none;

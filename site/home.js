@@ -1,4 +1,5 @@
 import { performances } from "./performance.js"
+import { games } from "./games/games.js"
 import { stretchText } from "./stretch.js"
 import { timeline } from "./timeline.js"
 import { slingshot } from "./slingshot.js"
@@ -216,4 +217,5 @@ setInterval(() => {
   if (!document.hidden && full()) playing()
 }, 60000)
 
-performances(slider, slingshot())
+const busy = games(slingshot())
+performances(slider, busy)

@@ -18,7 +18,9 @@ for (const dir of ["assets", "type"])
   fs.cpSync("public/" + dir, out + "/" + dir, { recursive: true })
 for (const file of fs
   .readdirSync("public")
-  .filter((x) => x === "article.js" || x.startsWith("chunk-") || x === "style.css"))
+  .filter(
+    (x) => x === "article.js" || x.startsWith("chunk-") || x === "style.css" || x === "home.css",
+  ))
   fs.copyFileSync("public/" + file, out + "/" + file)
 for (const dir of ["writing", "projects"]) {
   fs.mkdirSync(out + "/" + dir, { recursive: true })
@@ -30,10 +32,11 @@ for (const dir of ["writing", "projects"]) {
 // Keep the reading controls and slingshot, but leave out the intro and idle demo.
 const app = buildSync({
   stdin: {
-    contents: home + '\nimport { games } from "../prototype/games.js"\ngames(slingshot())',
+    contents: home + "\ngames(slingshot())",
     resolveDir: path.resolve("site"),
     loader: "js",
   },
+  loader: { ".html": "text", ".css": "empty" },
   bundle: true,
   write: false,
   format: "iife",
@@ -41,13 +44,8 @@ const app = buildSync({
   minify: true,
 }).outputFiles[0].text
 const page =
-  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yap | Hoops &amp; Darts</title><link rel="icon" href="/assets/slingshot-sticker.png"><link rel="stylesheet" href="/style.css"><style>' +
-  read("prototype/hoops.css") +
-  read("prototype/darts.css") +
-  "</style></head><body>" +
-  read("prototype/darts.html") +
+  '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yap | Hoops &amp; Darts</title><link rel="icon" href="/assets/slingshot-sticker.png"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/home.css"></head><body>' +
   links(body) +
-  read("prototype/hoops.html") +
   "<script>" +
   app +
   "</script></body></html>"

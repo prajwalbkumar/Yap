@@ -954,3 +954,72 @@ test("timeline day and ruler level survive a trip to a post", async () => {
   assert.equal(await selected(), "3 Oct 1999")
   await p.close()
 })
+
+test("homepage games share text restoration and keep their own scores", async (t) => {
+  const p = await open()
+  t.after(() => p.close())
+  await p.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }])
+  const choose = (mode) => p.click('#game-picker button[value="' + mode + '"]')
+  const drag = async (selector, dx, dy) => {
+    const r = await bounds(p, selector)
+    const x = r.x + r.width / 2,
+      y = r.y + r.height / 2
+    await p.mouse.move(x, y)
+    await p.mouse.down()
+    await p.mouse.move(x + dx, y + dy, { steps: 6 })
+    await p.mouse.up()
+  }
+  assert.equal(await p.$eval("#game-picker [aria-pressed=true]", (el) => el.value), "yap")
+  await choose("hoops")
+  await p.waitForSelector("#yap-dunk.playable")
+  const scale = (await bounds(p, "#yap-dunk .yc")).width / 1000
+  await drag("#yap-dunk .sticker", 79 * scale, 107 * scale)
+  await p.waitForSelector("#yap-dunk .marks .hit")
+  await p.waitForFunction(() =>
+    document.querySelector(".game-status").textContent.startsWith("Shot 2"),
+  )
+  await choose("darts")
+  const before = await readingState(p)
+  await drag("#dart-trigger", -30, -25)
+  await p.waitForSelector("#restore-text", { visible: true })
+  assert.equal(await visible(p, "#game-picker"), false)
+  await p.click("#restore-text")
+  assert.deepEqual(await readingState(p), before)
+  assert.equal(await p.$eval("#throws", (el) => el.getAttribute("aria-label")), "4 darts left")
+  assert.equal(await p.$eval("#hits", (el) => el.textContent), "0")
+  await drag("#dart-trigger", 58, -161)
+  await p.waitForFunction(() => document.querySelector("#hits").textContent === "1")
+  await p.click(cue("while"))
+  assert.equal(await visible(p, "#dart-game"), false)
+  await p.click(".modes button:first-child")
+  await p.waitForSelector("#game-picker", { visible: true })
+  await choose("hoops")
+  assert.equal(await p.$$eval("#yap-dunk .marks .hit", (a) => a.length), 1)
+  await choose("darts")
+  assert.equal(await p.$eval("#hits", (el) => el.textContent), "1")
+  await choose("yap")
+  assert.equal(await p.$eval("#launch", (el) => getComputedStyle(el).visibility), "visible")
+})
+
+test("touch homepage offers Darts and restores reading after the throw", async (t) => {
+  const p = await open(375, "", true)
+  t.after(() => p.close())
+  assert.equal(await visible(p, "#game-picker [value=hoops]"), false)
+  await p.tap("#game-picker [value=darts]")
+  const r = await bounds(p, "#dart-trigger")
+  const x = r.x + r.width / 2,
+    y = r.y + r.height / 2
+  await p.touchscreen.touchStart(x, y)
+  await p.touchscreen.touchMove(x + 73, y - 83)
+  await p.touchscreen.touchEnd()
+  await p.waitForFunction(() => document.querySelector("#hits").textContent === "1")
+  await p.tap("#game-picker [value=yap]")
+  assert.equal(await visible(p, "#mode"), true)
+  assert.equal(await visible(p, "#dart-game"), false)
+  await p.setViewport({ width: 320, height: 568, hasTouch: true, isMobile: true })
+  const intro = await bounds(p, "#intro")
+  assert.ok((await bounds(p, "#game-picker")).bottom < intro.top)
+  assert.ok(intro.bottom < (await bounds(p, "#launch")).top)
+  await p.tap(cue("cv"))
+  assert.ok(await visible(p, "#cv"))
+})

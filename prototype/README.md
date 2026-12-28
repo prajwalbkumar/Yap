@@ -1,6 +1,6 @@
 # Yap games prototype
 
-From the repo root, run these commands to preview the games separately from the regular homepage.
+Both games now run on the [homepage](http://127.0.0.1:4173/) with `npm run dev`. The shared game source is in [site/games](../site/games). To preview the same games separately without the greeting, run these commands from the repo root.
 
     npm run build
     node prototype/build.mjs

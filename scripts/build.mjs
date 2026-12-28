@@ -38,6 +38,7 @@ const styles = (await css("style"))
 await writeFile("public/style.css", styles)
 await build({
   entryPoints: ["site/home.js", "site/article.js"],
+  loader: { ".html": "text" },
   outdir: "public",
   bundle: true,
   format: "esm",
