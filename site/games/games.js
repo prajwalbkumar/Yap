@@ -140,7 +140,6 @@ function desktopGames(slingBusy, desktop) {
   })
   function updateCourt(immediate = false) {
     clearTimeout(wake)
-    document.documentElement.classList.toggle("game-layout", mode !== "yap" && desktop.matches)
     const visible = desktop.matches && atStart()
     picker.hidden = !visible
     for (const button of picker.querySelectorAll("button")) {
@@ -627,13 +626,13 @@ function desktopGames(slingBusy, desktop) {
     sticker.focus({ preventScroll: true })
   }
   function resize() {
-    if (!root.clientWidth) return
-    scale = Math.min(root.clientWidth / 1000, 1.36, Math.max(0.95, innerHeight / 610))
+    const width = root.getBoundingClientRect().width
+    if (!width) return
+    scale = width / 1000
     hoop = clamp(0.82 / scale, 0.6, 0.82)
     sling = clamp(0.96 / scale, 0.7, 0.9)
     root.style.setProperty("--hoop", hoop)
     root.style.setProperty("--sling", sling)
-    document.documentElement.style.setProperty("--game-unit", scale + "px")
     court.style.transform = "scale(" + scale + ")"
     positionLabels()
     showFace(faceX, faceY, angle)

@@ -1,6 +1,23 @@
+/* Size the court and the letter together before the first paint. The
+   picker only swaps the controls in the margins, never the text layout. */
+@media (min-width: 960px) and (min-height: 570px) and (hover: hover) and (pointer: fine) {
+  :root {
+    --court-width: min(100vw, 1360px, max(950px, 100dvh * 1000 / 610));
+    --letter-width: min(var(--sheet), var(--court-width) * 0.53);
+    --dock-space: calc(var(--bottom) + 76px);
+  }
+  main.home,
+  .performance[data-scene="idle"] .home {
+    --sheet: var(--letter-width);
+    --gutter: min(48px, var(--court-width) * 0.036);
+    --text-lead: clamp(1.125rem, var(--court-width) * 0.018, 1.5rem);
+  }
+}
 #yap-dunk {
   position: fixed;
   inset: 0;
+  width: var(--court-width, 100%);
+  margin-inline: auto;
   pointer-events: none;
   overflow: hidden;
   z-index: 1;
@@ -26,17 +43,6 @@
 }
 #yap-dunk .sticker img {
   pointer-events: none;
-}
-@media (min-width: 960px) and (min-height: 570px) and (hover: hover) and (pointer: fine) {
-  .game-layout main.home {
-    max-width: calc(var(--game-unit) * 528);
-    padding-inline: calc(var(--game-unit) * 36);
-    --dock-space: 108px;
-  }
-  .game-layout .home .prose {
-    font-size: calc(18 * var(--game-unit));
-    line-height: 1.45;
-  }
 }
 
 #launch {

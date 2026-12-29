@@ -955,6 +955,43 @@ test("timeline day and ruler level survive a trip to a post", async () => {
   await p.close()
 })
 
+test("Yap, Hoops and Darts keep the same paragraph and line breaks", async (t) => {
+  const p = await open()
+  t.after(() => p.close())
+  const layout = () =>
+    p.$eval("#intro", (intro) => {
+      const { fontSize, lineHeight } = getComputedStyle(intro)
+      const range = document.createRange()
+      range.selectNodeContents(intro)
+      const box = ({ x, y, width, height }) => [x, y, width, height]
+      return {
+        fontSize,
+        lineHeight,
+        sheet: box(intro.closest("main").getBoundingClientRect()),
+        paragraph: box(intro.getBoundingClientRect()),
+        lines: [...range.getClientRects()].map(box),
+      }
+    })
+  for (const [width, height] of [
+    [960, 570],
+    [1280, 720],
+    [1440, 900],
+  ]) {
+    await p.setViewport({ width, height })
+    await settle(p)
+    const yap = await layout()
+    for (const mode of ["hoops", "darts", "yap"]) {
+      await p.click('#game-picker button[value="' + mode + '"]')
+      assert.deepEqual(await layout(), yap, mode + " at " + width + "px")
+      if (mode === "yap") continue
+      const [left, , span] = yap.paragraph
+      const target = await bounds(p, mode === "hoops" ? "#yap-dunk .hoop" : "#target")
+      const launcher = await bounds(p, mode === "hoops" ? "#yap-dunk .sticker" : "#dart-trigger")
+      assert.ok(target.right < left && launcher.left > left + span)
+    }
+  }
+})
+
 test("homepage games share text restoration and keep their own scores", async (t) => {
   const p = await open()
   t.after(() => p.close())
@@ -1034,7 +1071,7 @@ test("desktop games appear and disappear as the window crosses the desktop break
     await p.setViewport({ width: 800, height: 600 })
     await p.waitForSelector("#game-picker", { hidden: true })
     assert.equal(await visible(p, "#dart-trigger"), false)
-    assert.equal(await p.$("#yap-dunk.playable, .game-layout, .dart-mode"), null)
+    assert.equal(await p.$("#yap-dunk.playable, .dart-mode"), null)
     assert.equal(await visible(p, "#mode"), true)
   }
 })

@@ -158,7 +158,7 @@ body:has(#game-picker:not([hidden])) main.home::before {
 /* Match the reading column's scale, with a cap on the distance to the text
    for very wide windows. The middle of the court stays click-through. */
 .dart-mode {
-  --margin-width: calc(50vw - 264 * var(--game-unit));
+  --margin-width: calc((100vw - var(--letter-width)) / 2);
   --side-center: max(calc(var(--margin-width) / 2), calc(var(--margin-width) - 194px));
   --board-size: min(20vw, 236px);
 }
